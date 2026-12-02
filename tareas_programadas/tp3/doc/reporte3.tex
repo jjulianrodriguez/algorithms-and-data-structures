@@ -1,0 +1,448 @@
+%% Credits
+%% Author: Prof. Arturo Camacho, Universidad de Costa Rica
+%% 
+%% Modified by: Prof. Allan Berrocal, Universidad de Costa Rica
+%% 
+\documentclass[twocolumn,english,spanish,journal]{IEEEtran}
+\usepackage{newtxmath}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\synctex=-1
+\usepackage{babel}
+\addto\shorthandsspanish{\spanishdeactivate{~<>}}
+
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{calc}
+
+\usepackage[unicode=true,pdfusetitle,
+ bookmarks=true,bookmarksnumbered=false,bookmarksopen=false,
+ breaklinks=false,pdfborder={0 0 1},backref=false,colorlinks=false]
+ {hyperref}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\providecommand{\algorithmname}{Algoritmo}
+\floatname{algorithm}{\protect\algorithmname}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+ % protect \markboth against an old bug reintroduced in babel >= 3.8g
+ \let\oldforeign@language\foreign@language
+ \DeclareRobustCommand{\foreign@language}[1]{%
+   \lowercase{\oldforeign@language{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfkeys{/pgf/number format/.cd, set thousands separator=\,}
+
+\makeatother
+
+\usepackage{listings}
+\lstset{language=C++}
+\newcommand*\lstinputpath[1]{\lstset{inputpath=#1}}
+\lstinputpath{./codeFiles/}
+
+
+\usepackage{graphics}
+\graphicspath{ {./imgs/} }
+
+
+
+\addto\captionsenglish{\renewcommand{\algorithmname}{Algorithm}}
+\addto\captionsenglish{\renewcommand{\lstlistingname}{Listing}}
+\addto\captionsspanish{\renewcommand{\algorithmname}{Algoritmo}}
+\addto\captionsspanish{\renewcommand{\lstlistingname}{Listado de código}}
+\renewcommand{\lstlistingname}{Listado de código}
+
+\begin{document}
+
+\title{Grafos: Utilización de algoritmos para rutas (Dijkstra, A* y Floyd-Warshall)}
+
+
+\author{José Julián Rodríguez Méndez, C5J003 y jose.rodriguezmendez@ucr.ac.cr}
+
+\selectlanguage{english}%
+
+\markboth{CI-0116 Análisis de Algoritmos y Estructuras de Datos - II-2026}{}
+\maketitle
+\selectlanguage{spanish}%
+
+%% El abstract debe tener entre 150 y 250 palabras aproximadamente. Debe ser un solo párrafo. 
+
+\begin{abstract}
+En este trabajo se simuló el cálculo de las rutas más rápidas sobre el mapa de
+San José, Costa Rica. El mapa se representó como un grafo de 14~831 vértices
+(intersecciones) y 24~166 aristas (tramos de calle), con 400 usuarios y 82~719
+solicitudes de ruta. Se programaron en C++ tres algoritmos para encontrar
+caminos más cortos: Dijkstra, A* y Floyd-Warshall. En cada ciclo de la
+simulación se perturbó la velocidad real del 10~\% de los tramos y la
+prioridad del 10~\% de los usuarios, y luego se atendieron las solicitudes en orden de
+prioridad con cada uno de los tres algoritmos. Se ejecutaron cinco ciclos y se
+guardaron, para cada algoritmo, el tiempo total, los tiempos por ruta y por
+prioridad, la cantidad de reutilizaciones y los datos del tiempo
+estimado de viaje (TEV), del tiempo teórico de viaje (TTV) y de la cantidad de
+tramos de las rutas. Dijkstra fue el más rápido, con un tiempo total promedio
+de 17,52~s (entre 17,17 y 18,34~s). A* tardó en promedio 25,01~s, unos 7,5~s
+más que Dijkstra, y Floyd-Warshall tardó en promedio 123,46~s, unas siete veces
+el tiempo de Dijkstra; casi todo ese tiempo se usó en calcular su matriz de
+distancias. En los cinco ciclos, los tres algoritmos obtuvieron los mismos
+valores de TEV y TTV y las mismas cantidades de tramos por ruta. Estos
+resultados corresponden al mapa y a las condiciones que se probaron.
+\end{abstract}
+
+\renewcommand\IEEEkeywordsname{Palabras clave}
+\begin{IEEEkeywords}
+Grafos, rutas más cortas, Dijkstra, A*, Floyd-Warshall, montículo binario, simulación
+\end{IEEEkeywords}
+
+\section{Introducción}
+
+Para buscar rutas en una ciudad se puede usar un grafo dirigido, en el que los
+vértices son las intersecciones y las aristas son los tramos de calle que las
+unen~\cite{cormen2022}. Cada tramo tiene una distancia (DT), una velocidad
+permitida (VTT) y una velocidad real (VRT), que depende del tráfico.
+
+El tiempo estimado de viaje (TEV) y el tiempo teórico de viaje (TTV) de una
+ruta $R$ se definen como
+\begin{equation}
+\mathrm{TEV}(R)=\sum_{t_i\in R}\frac{\mathrm{DT}(t_i)}{\mathrm{VRT}(t_i)},
+\label{eq:tev}
+\end{equation}
+\begin{equation}
+\mathrm{TTV}(R)=\sum_{t_i\in R}\frac{\mathrm{DT}(t_i)}{\mathrm{VTT}(t_i)},
+\label{eq:ttv}
+\end{equation}
+donde $t_i$ es cada tramo de la ruta y cada término de~(\ref{eq:tev}) es el
+tiempo estimado de tránsito (TET) del tramo.
+
+En este trabajo se simuló un sistema de rutas para San José. En cada ciclo se
+perturbó la VRT del 10~\% de los tramos, es decir, se bajó a 3/4, 1/2 o 1/4 de la VTT, o a 0 (calle
+cerrada), y se cambió la prioridad del 10~\% de los usuarios. Después se buscó
+la ruta de menor TEV de cada solicitud, en orden de prioridad. El objetivo fue
+comparar cuánto tardan A*, Dijkstra y Floyd-Warshall y si dan los mismos
+resultados durante cinco ciclos.
+
+La referencia principal de este proyecto y del curso es el libro
+\emph{Introduction to Algorithms} de Cormen et al.~\cite{cormen2022}, junto con
+las presentaciones realizadas y expuestas por el profesor en
+clase~\cite{berrocal2026}.
+
+\section{Metodología}
+
+\subsection{Solución implementada}
+
+La solución utiliza los tres algoritmos de rutas más cortas para grafos:
+ el algoritmo de Dijkstra~\cite{cormen2022}, el algoritmo
+A*~\cite{wikiastar} y el algoritmo de Floyd-Warshall~\cite{cormen2022}, todos
+estudiados en las presentaciones del curso~\cite{berrocal2026}. Dijkstra y A*
+calculan la ruta de un origen a un destino, mientras que Floyd-Warshall calcula
+las rutas entre todos los pares de vértices, lo que permite comparar los dos
+enfoques sobre el mismo mapa. Los tres algoritmos y el montículo binario de
+mínimos se programaron sin usar bibliotecas externas; la única biblioteca
+externa del programa es SFML~\cite{sfml}, que se usó solo para dibujar el mapa.
+
+El programa se escribió en C++17 y se dividió en partes: \texttt{Parser} lee los
+archivos CSV, \texttt{Graph} arma el grafo, \texttt{Simulation} ejecuta los
+ciclos, \texttt{MapView} dibuja el mapa con SFML y cada algoritmo
+es una clase que hereda de \texttt{Algorithm}, así que todos se usan de la misma
+forma. De este modo, los tres algoritmos trabajaron sobre el mismo grafo y con
+las solicitudes en el mismo orden.
+
+El grafo se guardó con listas de adyacencia: cada vértice tiene una lista con
+los tramos que salen de él, y las calles de doble sentido se guardan como dos
+tramos, uno en cada dirección. Se escogió esta forma porque el grafo es disperso,
+es decir, cada intersección se conecta con pocas otras: hay 24~166 tramos,
+mientras que existen unos 220 millones de pares de vértices. Una matriz de
+adyacencia ocuparía $\Theta(V^2)$ de memoria, mientras que las listas ocupan
+$\Theta(V+E)$~\cite{cormen2022}. El peso de cada
+tramo es su TET, y los tramos cerrados ($VRT = 0$) no se usan en la búsqueda.
+Según el enunciado, un 1 en la columna \texttt{traffic\_way} significa que la
+calle es de doble sentido. Además, como en los archivos las prioridades van de
+1 a 3, se pasaron al rango de 0 a 2 que usa el enunciado.
+
+Dijkstra y A* necesitan sacar en cada paso el vértice con menor tiempo
+acumulado. Para eso se programó un montículo binario de mínimos, que siempre
+deja ese vértice de primero. Se guardó también la posición de cada vértice
+dentro del montículo, de modo que agregar, sacar el mínimo y actualizar un
+vértice cuestan $O(\log V)$~\cite{cormen2022}. Se prefirió sobre un montículo
+de Fibonacci porque es más sencillo de programar y, en un grafo disperso como
+este, ambos tienen un costo asintótico parecido.
+
+\textbf{Dijkstra}~\cite{cormen2022,berrocal2026}. Empieza en el origen y en cada paso toma el vértice más
+cercano que todavía no se ha terminado y relaja sus aristas de salida: si por
+ese vértice se llega más rápido a un vecino, actualiza el tiempo del vecino.
+Como ningún tramo tiene tiempo negativo, cuando un vértice sale del montículo su
+tiempo ya no puede mejorar. Con el montículo binario su costo es
+$O((V+E)\log V)$~\cite{cormen2022}.
+
+\textbf{A*}~\cite{wikiastar}. Es una extensión de Dijkstra~\cite{cormen2022}
+que funciona igual, pero en lugar de escoger solo por el
+tiempo acumulado, le suma una heurística, que es una estimación del tiempo que
+falta para llegar al destino. Para un vértice $v$, esa heurística es:
+\begin{equation}
+h(v)=\frac{R\sqrt{x^{2}+y^{2}}}{v_{max}}
+\label{eq:heuristica}
+\end{equation}
+con $x=(lon_t-lon_v)\cos(lat_m)$ y $y=lat_t-lat_v$, donde $lat$ y $lon$ son la latitud y la longitud en radianes de $v$ y del
+destino $t$, $lat_m$ es el promedio de sus latitudes, $R=6\,371\,000$~m es el
+radio de la Tierra y $v_{max}$ es la mayor velocidad permitida del mapa. La
+ecuación~(\ref{eq:heuristica}) es la versión optimizada de la fórmula de
+distancia entre coordenadas presentada en clase~\cite{berrocal2026}. Como ninguna ruta es más corta que la línea recta y
+ningún tramo permite ir más rápido que la velocidad máxima, esta heurística
+nunca es mayor que el tiempo real. Por eso A* también encuentra la ruta de
+menor TEV. En el peor caso su costo es el mismo de Dijkstra, pero la heurística
+le permite revisar menos vértices, porque da preferencia a los que van en la
+dirección del destino~\cite{wikiastar}.
+
+\textbf{Floyd-Warshall}~\cite{cormen2022,berrocal2026}. Calcula de una vez el menor tiempo entre todos los
+pares de vértices mediante programación dinámica: para cada vértice $k$, revisa
+si pasar por $k$ mejora el camino entre cada par de vértices $i$ y $j$. Su costo
+es de $\Theta(V^3)$ en tiempo y $\Theta(V^2)$ en memoria~\cite{cormen2022}.
+Junto a cada tiempo se guarda el siguiente vértice del camino, para poder armar
+la ruta. La matriz de distancias se calcula una vez al inicio de cada ciclo,
+porque las velocidades reales cambian, y después cada solicitud solo tiene que
+leer esa matriz.
+
+En cada ciclo se volvió a los valores originales y se escogió al azar el 10~\%
+de los tramos y el 10~\% de los usuarios, con \texttt{std::shuffle} y el
+generador \texttt{std::mt19937}. Luego las solicitudes se ordenaron de mayor a
+menor prioridad y se ejecutaron los tres algoritmos, uno después del otro, como
+pide el enunciado. Los tiempos se midieron con
+\texttt{std::chrono::steady\_clock}.
+
+\subsection{Optimizaciones}
+
+Se aplicaron las siguientes mejoras para que el programa tardara menos o usara
+menos memoria. Se contó como reutilización cada solicitud que se respondió con
+información ya calculada: en Dijkstra, las solicitudes con el mismo origen que
+la anterior; en A*, las que ya estaban guardadas; y en Floyd-Warshall, cada
+consulta a la matriz.
+
+\begin{itemize}
+\item \textbf{Buscar vértices por su id rápidamente} (\texttt{Graph}): se usó un
+\texttt{unordered\_map} para pasar del id de un vértice a su posición sin
+recorrer toda la lista de vértices.
+\item \textbf{Guardar la posición de cada vértice en el montículo} (Dijkstra y
+A*): así se puede actualizar el tiempo de un vértice sin agregarlo dos veces.
+\item \textbf{Parar al llegar al destino} (Dijkstra y A*): cuando el destino sale
+del montículo su tiempo ya es el menor, así que no hace falta seguir buscando.
+\item \textbf{Continuar la búsqueda del mismo origen} (Dijkstra): muchas
+solicitudes salen del mismo lugar; los vértices ya terminados se responden de
+inmediato y la búsqueda sigue donde se quedó.
+\item \textbf{Guardar las rutas ya calculadas} (A*): algunas solicitudes se
+repiten, así que se guarda el resultado de cada par origen-destino, incluso si
+no tiene ruta.
+\item \textbf{Aprovechar búsquedas que recorrieron todo} (A*): si no hay ruta,
+A* termina visitando todo lo que se puede alcanzar desde el origen; con eso se
+responden las demás solicitudes de ese origen.
+\item \textbf{Ordenar por prioridad con tres listas} (\texttt{Simulation}): como
+solo hay tres prioridades, basta con repartir las solicitudes en tres listas en
+lugar de ordenarlas.
+\item \textbf{Juntar las solicitudes del mismo origen} (\texttt{Simulation}):
+dentro de cada prioridad, las solicitudes que salen del mismo vértice se ponen
+seguidas para aprovechar las búsquedas anteriores.
+\item \textbf{Matriz de \texttt{float}} (Floyd-Warshall): la matriz tiene unos
+220 millones de casillas; con \texttt{double} ocuparía unos 3,5~GB y con
+\texttt{float}, unos 1,76~GB.
+\item \textbf{Saltar los pares sin camino} (Floyd-Warshall): si no hay camino
+hasta $k$ o desde $k$, pasar por $k$ no puede mejorar nada y se evita esa
+comparación.
+\item \textbf{TEV y TTV calculados en \texttt{double}} (todos): se suman tramo
+por tramo sobre la ruta encontrada, para que la menor precisión del
+\texttt{float} no cambie los valores que se reportan.
+\end{itemize}
+
+\section{Resultados}
+
+Las pruebas se hicieron en una computadora con procesador Intel Core i5-12450HX
+y 16~GB de RAM, con Fedora Linux 44. El programa se compiló con g++ 16.2.1
+con el comando descrito en la Sección~\ref{sec:compilacion}, y los gráficos se hicieron con Python y
+Matplotlib~\cite{matplotlib}. Se ejecutaron cinco ciclos sobre el mapa de San
+José con las 82~719 solicitudes de los 400 usuarios. El
+Cuadro~\ref{tab:resumen} muestra el promedio de los cinco ciclos.
+
+\begin{table}[h]
+\centering
+\caption{Promedio de los cinco ciclos por algoritmo}
+\label{tab:resumen}
+\begin{tabular}{|l|r|r|r|}
+\hline
+ & Dijkstra & A* & Floyd-W. \\
+\hline
+Tiempo total (s) & 17,52 & 25,01 & 123,46 \\
+Cálculo previo (s) & 0,00 & 0,01 & 123,02 \\
+Tiempo por ruta ($\mu$s) & 211,85 & 302,31 & 5,28 \\
+Reutilizaciones & 45~214 & 31~976 & 82~719 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Tiempo de ejecución}
+
+Dijkstra fue el más rápido en los cinco ciclos, con tiempos totales entre 17,17
+y 18,34~s. A* tardó entre 24,55 y 25,67~s, cerca de 1,4 veces lo que tardó
+Dijkstra, y Floyd-Warshall tardó entre 116,61 y 134,15~s
+(Figura~\ref{fig:totalCiclo}). Los tiempos de cada algoritmo cambiaron poco de
+un ciclo a otro.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{../graphics/figures/tiempo_total_por_ciclo.pdf}
+\caption{Tiempo total de cada algoritmo por ciclo, con escala logarítmica.}
+\label{fig:totalCiclo}
+\end{figure}
+
+En Floyd-Warshall, calcular la matriz de distancias tomó más del 99~\% del
+tiempo total. Ya con la matriz lista, responder las 82~719 solicitudes tomó en
+promedio 0,44~s por ciclo, es decir, 5,28~$\mu$s por ruta
+(Figura~\ref{fig:desglose}). Dijkstra y A* no tienen un cálculo previo, así que
+todo su tiempo es de búsquedas. A* tuvo menos reutilizaciones que Dijkstra (Cuadro~\ref{tab:resumen}) y tardó más por ruta.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{../graphics/figures/desglose_tiempo.pdf}
+\caption{Tiempo promedio por ciclo, separado en cálculo previo y búsqueda de
+rutas.}
+\label{fig:desglose}
+\end{figure}
+
+\subsection{Similitud de los resultados}
+
+En los cinco ciclos, los tres algoritmos dieron exactamente los mismos valores:
+TEV mínimo, máximo y promedio, el TTV de esas rutas, su origen y destino, su
+distancia, la mayor diferencia entre TEV y TTV, y la menor y mayor cantidad de
+tramos. La ruta de menor TEV fue la misma en todos los ciclos (del vértice 10448
+al 10445, con 2,0376~s y 16,98~m). La ruta de mayor TEV cambió en cada ciclo,
+según las perturbaciones, con valores entre 1~274,93 y
+1~462,72~s. La Figura~\ref{fig:mapa} muestra estas rutas en el mapa.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../resultados/panel_completo.png}
+\caption{Ciclo 1 con Dijkstra: ruta de menor TEV (azul claro), ruta de mayor
+TEV (azul oscuro) y aristas perturbadas según su VRT.}
+\label{fig:mapa}
+\end{figure*}
+
+El TEV promedio estuvo entre 488,69 y 500,61~s y el TTV promedio, entre 468,59 y
+480,07~s (Figura~\ref{fig:tevttv}). El TEV fue mayor en todos los ciclos, porque
+en las aristas perturbadas la velocidad real es menor y las rutas tienen que
+pasar por tramos más lentos o dar vueltas.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{../graphics/figures/tev_vs_ttv.pdf}
+\caption{TEV y TTV promedio por ciclo. Los valores son iguales para los tres
+algoritmos.}
+\label{fig:tevttv}
+\end{figure}
+
+\subsection{Conclusión de los resultados}
+
+Los tres algoritmos encontraron rutas con los mismos tiempos en los cinco
+ciclos, así que lo que los diferencia es cuánto tardan. Dijkstra fue el más
+rápido para atender todas las solicitudes de un ciclo, porque pudo continuar la
+búsqueda cuando varias solicitudes salían del mismo origen. A*, aunque usa una
+heurística para guiarse hacia el destino, tuvo menos reutilizaciones y fue más
+lento con estas solicitudes. Floyd-Warshall respondió cada solicitud
+en pocos microsegundos, pero calcular su matriz de distancias en $\Theta(V^3)$
+tomó casi todo su tiempo. Como las velocidades cambian en cada ciclo, esa matriz
+se tiene que
+calcular de nuevo cada vez, por lo que fue la opción menos conveniente en este
+caso.
+
+\section{Compilación y ejecución}
+\label{sec:compilacion}
+
+Para compilar el programa se necesitan \texttt{g++} con soporte para C++17 y
+SFML~2.6~\cite{sfml}; el programa no funciona con SFML~3. En Ubuntu o Debian,
+SFML se instala con el gestor de paquetes:
+
+{\footnotesize
+\begin{verbatim}
+sudo apt install g++ libsfml-dev
+\end{verbatim}
+}
+
+\noindent Si el gestor de paquetes no ofrece la versión~2.6, SFML se puede
+compilar desde su código fuente con \texttt{git} y \texttt{cmake}, después de
+instalar sus dependencias (las bibliotecas de desarrollo de X11, OpenGL,
+FreeType, OpenAL, FLAC y Vorbis):
+
+{\footnotesize
+\begin{verbatim}
+git clone --branch 2.6.2 \
+  https://github.com/SFML/SFML.git
+cd SFML
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_SHARED_LIBS=ON
+cmake --build build -j
+sudo cmake --install build
+sudo ldconfig
+\end{verbatim}
+}
+
+En Windows se usa el compilador MinGW-w64 de WinLibs, GCC~13.1.0 (MSVCRT,
+64~bits), con su carpeta \texttt{bin} en la variable \texttt{PATH}. De la
+página de SFML se descarga la versión ``GCC 13.1.0 MinGW (SEH) - 64-bit'' de
+SFML~2.6.2, que debe corresponder exactamente al compilador, y se descomprime,
+por ejemplo, en \texttt{C:\textbackslash SFML-2.6.2}. Los archivos
+\texttt{.dll} de su carpeta \texttt{bin} se copian a la carpeta del proyecto
+para que el programa los encuentre al ejecutarse.
+
+El programa se compila y se ejecuta desde la carpeta
+\texttt{tareas\_programadas/tp3}, porque lee los datos de \texttt{data/}, la
+fuente de \texttt{assets/} y guarda los resultados en \texttt{resultados/}. En
+Ubuntu o Debian:
+
+{\footnotesize
+\begin{verbatim}
+g++ -std=c++17 source/*.cpp -o tp3 \
+  -lsfml-graphics -lsfml-window -lsfml-system
+./tp3 [--consola] [ciudad]
+\end{verbatim}
+}
+
+\noindent En Windows:
+
+{\footnotesize
+\begin{verbatim}
+g++ -std=c++17 source/*.cpp -o tp3.exe
+  -I C:\SFML-2.6.2\include
+  -L C:\SFML-2.6.2\lib
+  -lsfml-graphics -lsfml-window -lsfml-system
+.\tp3.exe [--consola] [ciudad]
+\end{verbatim}
+}
+
+\noindent El comando de compilación de Windows se escribe en una sola línea.
+El argumento \texttt{ciudad} puede ser \texttt{Sj} (San José, el valor por
+defecto), \texttt{Al} (Alajuela), \texttt{Gr} (Grecia), \texttt{He}
+(Heredia) o \texttt{Pz} (Pérez Zeledón). Por defecto se abre la ventana con
+el mapa; con \texttt{--consola} se usa el menú de texto. Por ejemplo,
+\texttt{./tp3 Gr} abre el mapa de Grecia.
+
+En el modo gráfico, el botón \textit{Nuevo ciclo} perturba las calles y los
+usuarios y calcula todas las rutas con los tres algoritmos; mientras calcula,
+la ventana muestra un aviso, y en San José tarda unos minutos. Los botones
+\textit{Dijkstra}, \textit{A*} y \textit{Floyd-Warshall} cambian el algoritmo
+cuyos resultados se ven en el mapa, y \textit{Salir} cierra el programa. El
+mapa se acerca o se aleja con la rueda del ratón y se desplaza al arrastrarlo
+con el clic izquierdo. En el modo de consola, el menú ofrece iniciar un ciclo,
+ver los resultados del último ciclo (de cada algoritmo o de los tres juntos) y
+salir. En ambos modos, al terminar cada ciclo se imprime la tabla de
+estadísticas en la terminal y se guarda en
+\texttt{resultados/<ciudad>\_ciclo<N>.csv}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
+

@@ -1,0 +1,461 @@
+%% Credits
+%% Author: Prof. Arturo Camacho, Universidad de Costa Rica
+%% 
+%% Modified by: Prof. Allan Berrocal, Universidad de Costa Rica
+%% 
+\documentclass[twocolumn,english,spanish,journal]{IEEEtran}
+\usepackage{newtxmath}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\synctex=-1
+\usepackage{babel}
+\addto\shorthandsspanish{\spanishdeactivate{~<>}}
+
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{calc}
+
+\usepackage[unicode=true,pdfusetitle,
+ bookmarks=true,bookmarksnumbered=false,bookmarksopen=false,
+ breaklinks=false,pdfborder={0 0 1},backref=false,colorlinks=false]
+ {hyperref}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\providecommand{\algorithmname}{Algoritmo}
+\floatname{algorithm}{\protect\algorithmname}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+ % protect \markboth against an old bug reintroduced in babel >= 3.8g
+ \let\oldforeign@language\foreign@language
+ \DeclareRobustCommand{\foreign@language}[1]{%
+   \lowercase{\oldforeign@language{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfkeys{/pgf/number format/.cd, set thousands separator=\,}
+
+\makeatother
+
+\usepackage{listings}
+\lstset{language=C++}
+\newcommand*\lstinputpath[1]{\lstset{inputpath=#1}}
+\lstinputpath{./codeFiles/}
+
+
+\usepackage{graphics}
+\graphicspath{ {./imgs/} }
+
+
+
+\addto\captionsenglish{\renewcommand{\algorithmname}{Algorithm}}
+\addto\captionsenglish{\renewcommand{\lstlistingname}{Listing}}
+\addto\captionsspanish{\renewcommand{\algorithmname}{Algoritmo}}
+\addto\captionsspanish{\renewcommand{\lstlistingname}{Listado de código}}
+\renewcommand{\lstlistingname}{Listado de código}
+
+\begin{document}
+
+\title{Algoritmos de ordenamiento: de la teoría a la práctica mediante análisis asintótico}
+
+
+\author{José Julián Rodríguez Méndez, C5J003 y jose.rodriguezmendez@ucr.ac.cr}
+
+\selectlanguage{english}%
+
+\markboth{CI-0116 Análisis de Algoritmos y Estructuras de Datos - II-2026}{}
+\maketitle
+\selectlanguage{spanish}%
+
+%% El abstract debe tener entre 150 y 250 palabras aproximadamente. Debe ser un solo párrafo. 
+
+\begin{abstract}
+
+En este trabajo se compararon los tiempos de ejecución de los algoritmos
+de ordenamiento por selección, inserción, mezcla, montículos, rápido y residuos.
+El objetivo fue observar como cambian los tiempos al aumentar el tamaño del arreglo
+utilizado y relacionar esta información con la teoría. Se usaron arreglos de tamaño
+de 1000, 10 000, 100 000 y 1 000 000 de numeros enteros sin signo aleatorios de 64 bits.
+Cada algoritmo y variante se ejecutó tres veces sobre copias del array original y se
+calculó el tiempo promedio en milisegundos (ms). Se evaluaron las variantes de pivote
+fijo y aleatorio para el ordenamiento rápido y las variantes de $r$ con cuatro valores
+distintos (9, 13, 16, 19) para el ordenamiento por residuos. Los resultados se presentaron
+mediante una tabla y distintos gráficos. Los algoritmos de ordenamiento por selección e 
+inserción registraron los tiempos más altos para los arreglos grandes. El ordenamiento
+rápido con pivote fijo obtuvo el menor promedio para 1000 elementos y el ordenamiento
+por residuos con $r=13$ lo obtuvo para 10 000 elementos y con $r=16$ para los tamaños 
+de 100 000 y 1 000 000. Los resultados finales permitieron relacionar las mediciones
+con las cotas teóricas.
+
+\end{abstract}
+
+\renewcommand\IEEEkeywordsname{Palabras clave}
+\begin{IEEEkeywords}
+ordenamiento, selección, inserción, mezcla, rápido, residuos
+\end{IEEEkeywords}
+
+\section{Introducción}
+
+Los algoritmos de ordenamiento permiten organizar los elementos de un
+arreglo de distintas maneras. Aunque realizan la misma tarea, sus tiempos
+de ejecución pueden ser diferentes según el tamaño del arreglo. Por esta
+razón, resulta interesante comparar los tiempos obtenidos en las pruebas
+con lo que explica la teoría.
+
+En este trabajo se comparan los tiempos de ejecución de los algoritmos
+de ordenamiento por selección, inserción, mezcla, montículos, rápido y
+residuos. Para el ordenamiento rápido se utilizan las variantes de pivote
+fijo y aleatorio, mientras que para el ordenamiento por residuos se usan
+distintos valores de $r$, que indican cuántos bits se procesan en cada
+pasada.
+
+Cada algoritmo utiliza una estrategia diferente para ordenar. Por ejemplo,
+el ordenamiento por selección busca el menor elemento de la parte que
+falta ordenar, mientras que el ordenamiento por inserción coloca cada
+elemento en su posición dentro de la parte ya ordenada. Por estas diferencias
+es agradable ver como cambian los tiempos de ejecución en cada tamaño del arreglo.
+
+El objetivo de esta investigación es comparar los tiempos de ejecución
+de estos algoritmos usando arreglos de diferentes tamaños y contrastar
+los resultados con la teoría descrita por Cormen et al.~\cite{cormen2022}
+en \textit{Introduction to Algorithms}. Para ello, se realizan pruebas
+individuales y se presentan los tiempos obtenidos en tablas y gráficos.
+De esta manera, se busca mostrar las diferencias observadas en las
+pruebas y relacionarlas con el crecimiento que plantea la teoría.
+    
+\section{Metodología}
+
+Para lograr el objetivo de esta investigación, se realizaron pruebas
+con arreglos de 1000, 10 000, 100 000 y 1 000 000 de elementos.
+Se midieron los tiempos de ejecución para posteriormente comparar
+los resultados con la teoría descrita por
+Cormen et al.~\cite{cormen2022}.
+
+Para cada tamaño se generó un arreglo de números enteros aleatorios
+sin signo de 64 bits, utilizando una distribución uniforme entre
+$0$ y $2^{64}-1$, incluyendo ambos extremos.
+
+Se probaron los algoritmos de ordenamiento por selección, inserción,
+mezcla y montículos, las variantes de pivote fijo y aleatorio del
+ordenamiento rápido, y el ordenamiento por residuos con valores de
+$r$ de 9, 13, 16 y 19. El valor de $r$ indica cuántos bits se
+procesan en cada pasada del ordenamiento por residuos.
+
+Para cada tamaño de arreglo, cada algoritmo y sus variantes se
+ejecutaron tres veces. En cada corrida se utilizó una copia del
+arreglo original sin ordenar, de modo que todos los algoritmos
+recibieran los mismos datos de entrada. En total, se obtuvieron
+120 mediciones: 10 configuraciones, cuatro tamaños de arreglo
+y tres corridas por cada combinación.
+
+El tiempo se midió en milisegundos (ms), tomando en cuenta únicamente
+la ejecución del algoritmo de ordenamiento. La generación de los
+arreglos, la creación de las copias y la verificación del resultado
+quedaron fuera de la medición.
+
+Para cada combinación de algoritmo, variante y tamaño, se verificó
+que el mayor de los tres tiempos no superara 1,5 veces el menor.
+El tiempo promedio se calculó sumando los tiempos de las tres
+corridas y dividiendo el resultado entre tres:
+\[
+t_{\mathrm{promedio}} = \frac{t_1 + t_2 + t_3}{3}.
+\]
+
+\section{Resultados}
+
+Las pruebas se realizaron en un equipo con procesador 12th Gen Intel(R) Core(TM) 
+i5-12450HX y 16 GB de memoria RAM, utilizando Fedora Linux 44. El programa se escribió 
+en C++ y se compiló con g++ (GCC) 16.2.1 20260819 (Red Hat 16.2.1-2), 
+utilizando g++ source/*.cpp tests/*.cpp -o main.
+
+Los tiempos de ejecución de las tres corridas y sus promedios
+se muestran en el Cuadro~\ref{tab:tiempos}. Cada grupo de filas
+corresponde a un algoritmo o variante, y los tamaños de los
+arreglos se presentan en miles de elementos. Todos los tiempos
+están expresados en milisegundos (ms).
+
+Los gráficos se elaboraron con Python y la biblioteca
+Matplotlib, utilizando su documentación oficial como
+referencia~\cite{matplotlib}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Tiempos de ejecución de las tres corridas y sus
+    promedios, en milisegundos.}
+    \label{tab:tiempos}
+    \includegraphics[width=\columnwidth]{table.png}
+\end{table}
+
+Los gráficos individuales presentan el tiempo promedio de las
+tres corridas para cada tamaño de arreglo. En el eje horizontal,
+los valores 1, 10, 100 y 1000 corresponden a 1000, 10 000,
+100 000 y 1 000 000 de elementos, respectivamente.
+
+La Figura~\ref{fig:seleccion} muestra los tiempos promedio del
+algoritmo de ordenamiento por selección. El tiempo aumentó
+en cada tamaño evaluado y llegó a 436045.000000 ms para
+un millón de elementos.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{selection.png}
+    \caption{Tiempos promedio del algoritmo de ordenamiento
+    por selección.}
+    \label{fig:seleccion}
+\end{figure}
+
+La Figura~\ref{fig:insercion} presenta los tiempos promedio del
+algoritmo de ordenamiento por inserción. También se registró
+un aumento del tiempo al incrementar el tamaño del arreglo.
+Para un millón de elementos, el promedio fue de
+296526.000000 ms, menor que el registrado por el algoritmo
+de ordenamiento por selección.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{insertion.png}
+    \caption{Tiempos promedio del algoritmo de ordenamiento
+    por inserción.}
+    \label{fig:insercion}
+\end{figure}
+
+La Figura~\ref{fig:mezcla} muestra los tiempos promedio del algoritmo de 
+ordenamiento por mezcla. En los cuatro tamaños evaluados, sus tiempos fueron 
+menores que los de los algoritmos de ordenamiento por selección e inserción. 
+Para un millón de elementos, registró un promedio de 167.411333 ms.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{merge.png}
+    \caption{Tiempos promedio del algoritmo de ordenamiento
+    por mezcla.}
+    \label{fig:mezcla}
+\end{figure}
+
+La Figura~\ref{fig:monticulos} presenta los tiempos promedio del algoritmo de 
+ordenamiento por montículos. Sus tiempos aumentaron con el tamaño del arreglo 
+y fueron mayores que los del algoritmo de ordenamiento por mezcla en los cuatro tamaños. 
+Para un millón de elementos, el promedio fue de 335.348333 ms.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{heap.png}
+    \caption{Tiempos promedio del algoritmo de ordenamiento
+    por montículos.}
+    \label{fig:monticulos}
+\end{figure}
+
+Las figuras~\ref{fig:rapido-fijo}
+y~\ref{fig:rapido-aleatorio} presentan las dos variantes del algoritmo de ordenamiento rápido. 
+En estas pruebas, la variante de pivote fijo registró menores tiempos promedio que 
+la variante de pivote aleatorio en los cuatro tamaños de arreglo.
+
+Para un millón de elementos, el tiempo promedio fue de 125.755667 ms con 
+pivote fijo y de 1035.543333 ms con pivote aleatorio.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{quick_last_pivot.png}
+    \caption{Tiempos promedio del algoritmo de ordenamiento
+    rápido con pivote fijo.}
+    \label{fig:rapido-fijo}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{quick_random_pivot.png}
+    \caption{Tiempos promedio del algoritmo de ordenamiento
+    rápido con pivote aleatorio.}
+    \label{fig:rapido-aleatorio}
+\end{figure}
+
+Las figuras~\ref{fig:residuos9}, \ref{fig:residuos13},
+\ref{fig:residuos16} y~\ref{fig:residuos19} muestran los tiempos promedio del 
+algoritmo de ordenamiento por residuos con los cuatro valores de $r$ utilizados. 
+En todas las variantes, los tiempos promedio aumentaron al incrementar el tamaño del arreglo.
+
+Entre las variantes del algoritmo de ordenamiento por residuos, $r=9$ registró 
+el menor tiempo promedio para 1 000 elementos, mientras que $r=13$ obtuvo 
+el menor promedio para 10 000 elementos. Para 100 000 y 1 000 000 de elementos, 
+el menor promedio correspondió a $r=16$.
+
+Para un millón de elementos, los promedios fueron 97.846467 ms con $r=9$, 
+63.237833 ms con $r=13$, 52.130800 ms con $r=16$ y 76.683300 ms con $r=19$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{radix9.png}
+    \caption{Tiempos promedio del algoritmo de ordenamiento
+    por residuos con $r=9$.}
+    \label{fig:residuos9}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{radix13.png}
+    \caption{Tiempos promedio del algoritmo de ordenamiento
+    por residuos con $r=13$.}
+    \label{fig:residuos13}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{radix16.png}
+    \caption{Tiempos promedio del algoritmo de ordenamiento
+    por residuos con $r=16$.}
+    \label{fig:residuos16}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{radix19.png}
+    \caption{Tiempos promedio del algoritmo de ordenamiento
+    por residuos con $r=19$.}
+    \label{fig:residuos19}
+\end{figure}
+
+La Figura~\ref{fig:comparacion} reúne los tiempos promedio de todos los 
+algoritmos y variantes. El eje vertical utiliza una escala logarítmica 
+para mostrar tiempos de distinta magnitud, mientras que el eje horizontal 
+presenta el tamaño del arreglo en miles de elementos.
+
+En las condiciones de estas pruebas, el algoritmo de ordenamiento rápido 
+con pivote fijo registró el menor tiempo promedio para 1000 elementos. 
+Para 10 000 elementos, el menor promedio correspondió al algoritmo de 
+ordenamiento por residuos con $r=13$, y para 100 000 y 1 000 000 de elementos, 
+a la variante con $r=16$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{graphics.png}
+    \caption{Comparación de los tiempos promedio de los
+    algoritmos de ordenamiento, con escala logarítmica
+    en el eje del tiempo.}
+    \label{fig:comparacion}
+\end{figure}
+
+\section{Discusión}
+
+Como primer punto, con base en los resultados presentados, se observa que 
+los tiempos promedio de todos los algoritmos crecen al aumentar el tamaño 
+del arreglo. Sin embargo el incremento no se dió en igualdad para todos, 
+los algoritmos por selección e inserción son los que más aumento tuvieron 
+en comparación a los demás.
+
+En el algoritmo por selección, al pasar de 10 000 a 100 000 elementos, 
+el tiempo incrementó casi por 100, pasando de un aproximado de 42.769200 ms hasta 
+4220.910000 ms, o sea al aumentar por diez el tamaño del arreglo, aumentó por 
+cien la duración. Gracias a esto se logra visualizar la consistencia 
+con el crecimiento cuadrático y su costo de $\Theta(n^2)$ descrito para este 
+algoritmo y lo que se explica en su teoría.
+
+El algoritmo de ordenamiento por inserción también mostró un
+aumento cercano al crecimiento cuadrático. Al pasar de 10 000
+a 100 000 elementos, su tiempo promedio pasó de 27.357100 ms
+a 2740.873333 ms, aproximadamente cien veces más. Este resultado
+es compatible con su costo promedio de $\Theta(n^2)$ para
+entradas aleatorias. Su mejor caso tiene un costo de
+$\Theta(n)$ cuando el arreglo ya está ordenado, pero esa no
+fue la condición utilizada en estas pruebas~\cite{cormen2022}.
+
+Los algoritmos de ordenamiento por mezcla y montículos mostraron aumentos 
+menores. Entre 10 000 y 100 000 elementos, sus tiempos promedio aumentaron 
+aproximadamente 11 y 14 veces, respectivamente. Estos resultados son compatibles
+con un crecimiento $n\log n$, que aumenta más lentamente que $n^2$. 
+El ordenamiento por mezcla tiene un costo $\Theta(n\log n)$, y el 
+ordenamiento por montículos tiene esa misma cota en el peor caso~\cite{cormen2022}.
+Aunque comparten esa cota, sus tiempos medidos no tienen que ser iguales, 
+porque realizan operaciones diferentes y la notación asintótica no indica 
+una duración exacta.
+
+En el algoritmo de ordenamiento rápido, las dos variantes
+presentaron aumentos de tiempo menores que los observados
+en selección e inserción. Para entradas aleatorias, su costo
+promedio es $\Theta(n\log n)$, aunque su peor caso es
+$\Theta(n^2)$~\cite{cormen2022}. En los cuatro tamaños evaluados,
+la variante de pivote fijo registró menores tiempos que la
+variante de pivote aleatorio. Esta diferencia no contradice
+la teoría, porque compartir una cota no significa tardar lo
+mismo. Las operaciones adicionales para elegir el pivote
+aleatorio pueden influir en el tiempo, aunque estas mediciones
+no permiten determinar cuánto aporta cada operación.
+
+El algoritmo de ordenamiento por residuos tiene un costo de
+$\Theta(d(n+2^r))$ al utilizar ordenamiento por conteo en cada
+pasada, donde $d$ representa la cantidad de pasadas y $2^r$
+es la base utilizada~\cite{cormen2022}. En esta implementación,
+se procesan enteros de 64 bits, por lo que
+$d=\lceil 64/r \rceil$. Para un mismo valor de $r$, la cantidad
+de pasadas y la base permanecen constantes, por lo que el costo
+crece linealmente con $n$. Sin embargo, el trabajo necesario
+para recorrer la tabla de conteo puede representar una parte
+importante del tiempo cuando el arreglo es pequeño.
+
+Aumentar el valor de $r$ permite procesar más bits en cada
+pasada, pero también aumenta la cantidad de posiciones de la
+tabla de conteo. Por ejemplo, las variantes con $r=16$ y $r=19$
+realizan cuatro pasadas, pero la segunda utiliza una tabla
+ocho veces más grande. Esto ayuda a explicar por qué aumentar
+$r$ no siempre redujo los tiempos. En las pruebas realizadas,
+$r=13$ registró el menor promedio entre todos los algoritmos
+para 10 000 elementos, mientras que $r=16$ lo obtuvo para
+100 000 y 1 000 000 de elementos.
+
+Respecto a las tres corridas, los algoritmos de ordenamiento por 
+selección, inserción, mezcla y las dos variantes del ordenamiento rápido 
+presentaron tiempos relativamente cercanos. El ordenamiento por montículos y 
+algunas variantes del ordenamiento por residuos mostraron mayores
+diferencias relativas. La mayor relación entre el tiempo máximo y el mínimo 
+se presentó en residuos con $r=13$ para 1000 elementos, con un valor 
+aproximado de 1.48. Todas las combinaciones cumplieron el límite de 1.5.
+
+
+\section{Conclusiones}
+
+Se logró comparar los distintos resultados de tiempos de ejecución de
+los seis algoritmos de ordenamiento junto a sus variantes para los cuatro
+tamaños de arreglo presentados. Las mediciones, tablas y gráficos permitieron
+relacionar los resultados observados con las cotas teóricas.
+
+Los algoritmos de ordenamiento por selección e inserción mostraron 
+aumentos de tiempo consistentes con el crecimiento cuadrático y 
+registraron los mayores tiempos para los arreglos grandes. 
+Los demás algoritmos presentaron aumentos menores en los tamaños evaluados.
+
+No hubo una configuración que registrara el menor tiempo en todos 
+los tamaños. El ordenamiento rápido con pivote fijo obtuvo el menor 
+promedio para 1000 elementos. El ordenamiento por residuos con $r=13$ 
+lo obtuvo para 10 000 elementos, mientras que la variante con $r=16$
+lo obtuvo para 100 000 y 1 000 000 de elementos.
+
+Estas observaciones corresponden a las implementaciones,
+los datos y las condiciones de las pruebas realizadas.
+Por ello, no permiten afirmar que una configuración
+tendrá el menor tiempo para cualquier entrada.
+
+\bibliographystyle{IEEEtran}
+
+\bibliography{references}
+
+Para la elaboración del reporte en \LaTeX{}, se consultaron
+las tres partes del curso introductorio de
+Overleaf~\cite{overleaf1,overleaf2,overleaf3}.
+
+\begin{IEEEbiography}[{
+\includegraphics[width=1in, height=1.25in]{user.png}
+}]%% gender neutral user by Miguel Rocha from Noun Project (CC BY 3.0)
+{José Julián Rodríguez Méndez}
+Estudiante de la carrera de ciencias de la computación en la Universidad de Costa Rica. Persona responsable y trabajadora.
+
+\end{IEEEbiography}
+
+
+\end{document}
+

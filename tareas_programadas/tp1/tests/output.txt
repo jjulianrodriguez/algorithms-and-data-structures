@@ -1,0 +1,252 @@
+MIl
+Selection sort
+Duracion: 0.487998 ms
+Insertion sort
+Duracion: 0.271641 ms
+Merge sort
+Duracion: 0.115205 ms
+Heap sort
+Duracion: 0.135657 ms
+Quick sort - Lomuto partition
+Duracion: 0.066908 ms
+Quick sort - Random pivot
+Duracion: 1.00385 ms
+Radix sort - r=9
+Duracion: 0.112186 ms
+Radix sort - r=13
+Duracion: 0.207371 ms
+Radix sort - r=16
+Duracion: 0.713565 ms
+Radix sort - r=19
+Duracion: 5.35667 ms
+DIEZ MIl
+Selection sort
+Duracion: 43.0024 ms
+Insertion sort
+Duracion: 27.2999 ms
+Merge sort
+Duracion: 1.27025 ms
+Heap sort
+Duracion: 1.86163 ms
+Quick sort - Lomuto partition
+Duracion: 0.827091 ms
+Quick sort - Random pivot
+Duracion: 10.2674 ms
+Radix sort - r=9
+Duracion: 1.01852 ms
+Radix sort - r=13
+Duracion: 0.72929 ms
+Radix sort - r=16
+Duracion: 1.14832 ms
+Radix sort - r=19
+Duracion: 5.84384 ms
+CIEN MIL
+Selection sort
+Duracion: 4232.25 ms
+Insertion sort
+Duracion: 2738.07 ms
+Merge sort
+Duracion: 14.4519 ms
+Heap sort
+Duracion: 24.8478 ms
+Quick sort - Lomuto partition
+Duracion: 10.4302 ms
+Quick sort - Random pivot
+Duracion: 102.055 ms
+Radix sort - r=9
+Duracion: 9.68951 ms
+Radix sort - r=13
+Duracion: 6.30712 ms
+Radix sort - r=16
+Duracion: 5.50243 ms
+Radix sort - r=19
+Duracion: 12.2394 ms
+MILLON
+Selection sort
+Duracion: 435214 ms
+Insertion sort
+Duracion: 295222 ms
+Merge sort
+Duracion: 169.468 ms
+Heap sort
+Duracion: 330.016 ms
+Quick sort - Lomuto partition
+Duracion: 125.598 ms
+Quick sort - Random pivot
+Duracion: 1035.7 ms
+Radix sort - r=9
+Duracion: 98.4042 ms
+Radix sort - r=13
+Duracion: 63.489 ms
+Radix sort - r=16
+Duracion: 52.6196 ms
+Radix sort - r=19
+Duracion: 76.381 ms
+MIl
+Selection sort
+Duracion: 0.479216 ms
+Insertion sort
+Duracion: 0.274445 ms
+Merge sort
+Duracion: 0.104012 ms
+Heap sort
+Duracion: 0.112234 ms
+Quick sort - Lomuto partition
+Duracion: 0.063243 ms
+Quick sort - Random pivot
+Duracion: 0.976231 ms
+Radix sort - r=9
+Duracion: 0.10777 ms
+Radix sort - r=13
+Duracion: 0.140139 ms
+Radix sort - r=16
+Duracion: 0.538812 ms
+Radix sort - r=19
+Duracion: 4.12654 ms
+DIEZ MIl
+Selection sort
+Duracion: 42.6899 ms
+Insertion sort
+Duracion: 27.6342 ms
+Merge sort
+Duracion: 1.25927 ms
+Heap sort
+Duracion: 2.05389 ms
+Quick sort - Lomuto partition
+Duracion: 0.825538 ms
+Quick sort - Random pivot
+Duracion: 9.95341 ms
+Radix sort - r=9
+Duracion: 0.971923 ms
+Radix sort - r=13
+Duracion: 0.677451 ms
+Radix sort - r=16
+Duracion: 0.982546 ms
+Radix sort - r=19
+Duracion: 4.82438 ms
+CIEN MIL
+Selection sort
+Duracion: 4216.13 ms
+Insertion sort
+Duracion: 2736.06 ms
+Merge sort
+Duracion: 14.3403 ms
+Heap sort
+Duracion: 24.5765 ms
+Quick sort - Lomuto partition
+Duracion: 10.5066 ms
+Quick sort - Random pivot
+Duracion: 101.702 ms
+Radix sort - r=9
+Duracion: 9.62117 ms
+Radix sort - r=13
+Duracion: 6.3924 ms
+Radix sort - r=16
+Duracion: 5.4415 ms
+Radix sort - r=19
+Duracion: 12.3917 ms
+MILLON
+Selection sort
+Duracion: 443045 ms
+Insertion sort
+Duracion: 296029 ms
+Merge sort
+Duracion: 166.664 ms
+Heap sort
+Duracion: 340.965 ms
+Quick sort - Lomuto partition
+Duracion: 125.824 ms
+Quick sort - Random pivot
+Duracion: 1035.76 ms
+Radix sort - r=9
+Duracion: 97.4123 ms
+Radix sort - r=13
+Duracion: 63.0547 ms
+Radix sort - r=16
+Duracion: 51.6117 ms
+Radix sort - r=19
+Duracion: 76.7538 ms
+MIl
+Selection sort
+Duracion: 0.505542 ms
+Insertion sort
+Duracion: 0.274895 ms
+Merge sort
+Duracion: 0.102729 ms
+Heap sort
+Duracion: 0.112189 ms
+Quick sort - Lomuto partition
+Duracion: 0.069096 ms
+Quick sort - Random pivot
+Duracion: 0.979687 ms
+Radix sort - r=9
+Duracion: 0.129964 ms
+Radix sort - r=13
+Duracion: 0.140647 ms
+Radix sort - r=16
+Duracion: 0.542472 ms
+Radix sort - r=19
+Duracion: 4.11149 ms
+DIEZ MIl
+Selection sort
+Duracion: 42.6153 ms
+Insertion sort
+Duracion: 27.1372 ms
+Merge sort
+Duracion: 1.25914 ms
+Heap sort
+Duracion: 1.54998 ms
+Quick sort - Lomuto partition
+Duracion: 0.83083 ms
+Quick sort - Random pivot
+Duracion: 9.95538 ms
+Radix sort - r=9
+Duracion: 0.958776 ms
+Radix sort - r=13
+Duracion: 0.68317 ms
+Radix sort - r=16
+Duracion: 0.984547 ms
+Radix sort - r=19
+Duracion: 4.89046 ms
+CIEN MIL
+Selection sort
+Duracion: 4214.35 ms
+Insertion sort
+Duracion: 2748.49 ms
+Merge sort
+Duracion: 14.2706 ms
+Heap sort
+Duracion: 24.7516 ms
+Quick sort - Lomuto partition
+Duracion: 10.3505 ms
+Quick sort - Random pivot
+Duracion: 101.782 ms
+Radix sort - r=9
+Duracion: 9.76307 ms
+Radix sort - r=13
+Duracion: 6.26201 ms
+Radix sort - r=16
+Duracion: 5.56709 ms
+Radix sort - r=19
+Duracion: 12.0503 ms
+MILLON
+Selection sort
+Duracion: 429876 ms
+Insertion sort
+Duracion: 298327 ms
+Merge sort
+Duracion: 166.102 ms
+Heap sort
+Duracion: 335.064 ms
+Quick sort - Lomuto partition
+Duracion: 125.845 ms
+Quick sort - Random pivot
+Duracion: 1035.17 ms
+Radix sort - r=9
+Duracion: 97.7229 ms
+Radix sort - r=13
+Duracion: 63.1698 ms
+Radix sort - r=16
+Duracion: 52.1611 ms
+Radix sort - r=19
+Duracion: 76.9151 ms

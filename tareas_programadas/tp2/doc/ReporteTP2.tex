@@ -1,0 +1,827 @@
+%% Credits
+%% Author: Prof. Arturo Camacho, Universidad de Costa Rica
+%% 
+%% Modified by: Prof. Allan Berrocal, Universidad de Costa Rica
+%% 
+\documentclass[twocolumn,english,spanish,journal]{IEEEtran}
+\usepackage{newtxmath}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\synctex=-1
+\usepackage{babel}
+\addto\shorthandsspanish{\spanishdeactivate{~<>}}
+
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{calc}
+
+\usepackage[unicode=true,pdfusetitle,
+ bookmarks=true,bookmarksnumbered=false,bookmarksopen=false,
+ breaklinks=false,pdfborder={0 0 1},backref=false,colorlinks=false]
+ {hyperref}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\providecommand{\algorithmname}{Algoritmo}
+\floatname{algorithm}{\protect\algorithmname}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+ % protect \markboth against an old bug reintroduced in babel >= 3.8g
+ \let\oldforeign@language\foreign@language
+ \DeclareRobustCommand{\foreign@language}[1]{%
+   \lowercase{\oldforeign@language{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfkeys{/pgf/number format/.cd, set thousands separator=\,}
+
+\makeatother
+
+\usepackage{listings}
+\lstset{language=C++}
+\newcommand*\lstinputpath[1]{\lstset{inputpath=#1}}
+\lstinputpath{./codeFiles/}
+
+
+\usepackage{graphics}
+\graphicspath{ {./imgs/} }
+
+
+
+\addto\captionsenglish{\renewcommand{\algorithmname}{Algorithm}}
+\addto\captionsenglish{\renewcommand{\lstlistingname}{Listing}}
+\addto\captionsspanish{\renewcommand{\algorithmname}{Algoritmo}}
+\addto\captionsspanish{\renewcommand{\lstlistingname}{Listado de código}}
+\renewcommand{\lstlistingname}{Listado de código}
+
+\begin{document}
+
+\title{Estructuras de datos para el almacenamiento y consultas; comparativas experimentales}
+
+
+\author{José Julián Rodríguez Méndez, C5J003 y jose.rodriguezmendez@ucr.ac.cr}
+
+\selectlanguage{english}%
+
+\markboth{CI-0116 Análisis de Algoritmos y Estructuras de Datos - II-2026}{}
+\maketitle
+\selectlanguage{spanish}%
+
+%% El abstract debe tener entre 150 y 250 palabras aproximadamente. Debe ser un solo párrafo. 
+
+\begin{abstract}
+
+En este trabajo se compararon los tiempos de ejecución de las operaciones
+en seis estructuras de datos implementadas en C++: la lista simplemente enlazada, la lista doblemente
+enlazada, el árbol de búsqueda binaria, el árbol rojinegro, la tabla de
+dispersión con encadenamiento y la tabla de dispersión con direccionamiento
+abierto. Se midieron los tiempos de las operaciones de inserción, búsqueda y
+eliminación sobre un conjunto de $1\,000\,000$ de llaves de 64 bits sin
+signo, uniformemente distribuidas en el rango $[0, 2^{64})$. Se evaluaron dos
+escenarios de carga: por un lado, las llaves se insertaron en orden
+pseudoaleatorio y, por otro, en forma estrictamente incremental (ordenada). Las
+búsquedas y las eliminaciones se ejecutaron sobre $100\,000$ llaves por
+corrida, y cada experimento se repitió tres veces para obtener el tiempo
+promedio. En el caso de las tablas de dispersión se utilizó una tabla de
+$m = 2^{20}$ posiciones, con un factor de carga final $\alpha = 0{,}953674$,
+y se recolectaron estadísticas de colisiones para los estados de carga
+$\alpha = 0{,}25$, $0{,}5$, $0{,}75$ y $\alpha \approx 1$. Los resultados mostraron que el orden de inserción influyó
+considerablemente en los tiempos del árbol de búsqueda
+binaria, mientras que el árbol rojinegro mantuvo tiempos
+similares en ambos escenarios, un comportamiento compatible
+con su balanceo y su altura teórica $\Theta(\log n)$.
+La tabla de dispersión con encadenamiento obtuvo los menores
+tiempos de búsqueda, seguida por el árbol rojinegro.
+La tabla con direccionamiento abierto fue más lenta que
+el rojinegro y las listas enlazadas registraron los mayores
+tiempos. Estas observaciones corresponden al tamaño de
+entrada y a las condiciones evaluadas.
+
+\end{abstract}
+
+\renewcommand\IEEEkeywordsname{Palabras clave}
+\begin{IEEEkeywords}
+estructuras de datos, lista enlazada, árbol de búsqueda binaria, árbol
+rojinegro, tabla de dispersión, análisis experimental
+\end{IEEEkeywords}
+
+\section{Introducción}
+
+Las estructuras de datos permiten almacenar y organizar información para 
+realizar operaciones como insertar, buscar y eliminar elementos. Aunque 
+distintas estructuras pueden ofrecer estas mismas operaciones, sus tiempos de ejecución
+dependen de la forma en que organizan los datos, de los algoritmos empleados
+y de las características de los datos de entrada. Por ello, conocer su 
+comportamiento permite seleccionar una estructura adecuada para las necesidades 
+de un problema.
+
+En este trabajo se compararon los tiempos de ejecución de las operaciones de 
+inserción, búsqueda y eliminación en listas enlazadas, árboles de búsqueda y 
+tablas de dispersión. Además, para las tablas de dispersión se analizaron las 
+colisiones y su relación con el factor de carga. El objetivo fue comparar
+los tiempos medidos y relacionar las diferencias observadas con los costos
+temporales teóricos de las operaciones, bajo las condiciones evaluadas.
+
+Cada estructura de datos utiliza una estrategia particular para organizar la 
+información. Por ejemplo, en un árbol binario de búsqueda, el subárbol izquierdo 
+de cada nodo contiene valores menores que el de ese nodo, mientras que el derecho 
+contiene valores mayores. Por su parte, las tablas de dispersión utilizan una función 
+para calcular la posición correspondiente a cada llave y un mecanismo para resolver 
+las colisiones. Estas diferencias permiten analizar cómo la organización de los datos 
+influye en los tiempos de ejecución de las operaciones.
+
+En esta investigación se insertaron un millón de valores en cada estructura y se realizaron 
+cien mil búsquedas y cien mil intentos de eliminación. Se llevaron a cabo tres ejecuciones 
+independientes de cada escenario y se calculó el promedio de los tiempos obtenidos para 
+representarlos mediante gráficos. Los resultados se utilizaron para analizar la relación 
+entre los tiempos observados y la complejidad temporal de las operaciones, tomando como 
+referencia la teoría descrita por Cormen et al.~\cite{cormen2022} en \textit{Introduction to Algorithms}.
+    
+\section{Metodología}
+
+Para esta investigación se compararon seis estructuras de datos:
+las listas simplemente y doblemente enlazadas, el árbol
+binario de búsqueda, el árbol rojinegro y las tablas de dispersión con
+encadenamiento y direccionamiento abierto. Se realizaron tres rondas de
+pruebas. En cada ronda se probaron dos órdenes de inserción: pseudoaleatorio
+y ascendente. Cada escenario comenzó con estructuras vacías y se ejecutaron
+primero las inserciones, después las búsquedas y finalmente los intentos
+de eliminación.
+
+Para las inserciones se generó un arreglo de $1\,000\,000$ valores distintos,
+utilizando enteros sin signo de 64 bits y una distribución uniforme entre
+$0$ y $2^{64}-1$. Se utilizó el generador \texttt{std::mt19937\_64} con la
+semilla inicial $12\,345$. Todas las estructuras recibieron los mismos
+valores de cada ronda y, para la inserción ascendente, se ordenó una copia
+del arreglo. Para cada escenario se generaron otros dos arreglos sin
+duplicados: uno de $100\,000$ valores para buscar y otro de $100\,000$
+valores para intentar eliminar. Estos arreglos también se compartieron
+entre las estructuras. Como sus valores se generaron por separado de
+los insertados, no se garantizó que estuvieran presentes.
+
+Las dos tablas de dispersión tuvieron un tamaño de
+$m=2^{20}=1\,048\,576$ posiciones. Para encadenamiento se utilizó
+$a=18\,973$ y la función $h_a(k)=((k\cdot a)\bmod 2^{64})\gg44$.
+Se consideraron cinco valores impares aleatorios en el rango
+$1 \leq a < m$. Se seleccionó $a=18\,973$ y se mantuvo fijo
+durante todas las mediciones presentadas.
+El corrimiento de 44 posiciones permite conservar los 20 bits superiores
+del resultado. Las colisiones se resolvieron mediante listas doblemente
+enlazadas. Para direccionamiento abierto se elevó la llave al cuadrado,
+se sumó la constante Weyl \texttt{0xB5AD4ECEDA1CE2A9} y se extrajeron
+los 20 bits centrales. Las colisiones se resolvieron con doble hash,
+utilizando el salto $h_2(k)=2(k\bmod(m/2))+1$ y calculando cada posición
+como $(h_1(k)+i\,h_2(k))\bmod m$, donde $i$ indica el intento de sondeo.
+
+El tiempo se midió en milisegundos mediante
+\texttt{std::chrono::steady\_clock}. Se registró el tiempo total de cada
+bloque de inserciones, búsquedas e intentos de eliminación. La generación,
+copia y ordenamiento de los arreglos, la creación inicial de las estructuras
+y la impresión de resultados quedaron fuera de la medición. Para cada
+combinación de estructura, operación y orden de inserción se verificó que
+el mayor tiempo no superara $1{,}5$ veces el menor. El promedio se calculó
+mediante $t_{\mathrm{promedio}}=(t_1+t_2+t_3)/3$.
+
+Para el análisis de tiempos se utilizaron 102 mediciones
+del archivo \texttt{output03.txt} y 6 del archivo
+\texttt{dll\_insert\_output.txt}. Estas últimas corresponden
+a las inserciones en la lista doblemente enlazada, para
+ambos órdenes de inserción.
+
+En esta medición adicional se realizaron cuatro rondas,
+porque las primeras tres presentaron una relación entre
+el tiempo mayor y el menor de aproximadamente 1,773 para
+la inserción pseudoaleatoria, superior al límite de 1,5.
+Se descartó la primera ronda y se utilizaron las rondas
+2, 3 y 4 en ambos escenarios. Las tres mediciones
+seleccionadas cumplieron el límite establecido.
+
+Las colisiones se estudiaron en una pasada adicional sin medir tiempos,
+reproduciendo los mismos datos. Las inserciones se dividieron en cuatro
+tramos que terminaron en factores de carga de $0{,}25$, $0{,}50$,
+$0{,}75$ y aproximadamente $0{,}953674$, utilizando $\alpha=n/m$.
+En encadenamiento se contó una colisión al insertar en una lista no vacía
+y, al buscar o eliminar, por cada llave revisada distinta de la buscada.
+En direccionamiento abierto se contó una colisión por cada posición
+ocupada que impedía completar la operación. Las posiciones marcadas
+como eliminadas no se contaron como colisiones.
+
+Para la inserción con encadenamiento se calcularon el total y el promedio
+de colisiones de cada tramo. Para sus búsquedas y eliminaciones se registró
+el total de colisiones y las estadísticas de nodos revisados en las
+operaciones que tuvieron colisiones. En direccionamiento abierto se
+calcularon el total, mínimo, máximo, promedio y desviación estándar de
+las colisiones. Se utilizó la desviación estándar muestral, que divide
+entre la cantidad de observaciones menos uno. Se elaboraron
+gráficos para comparar los tiempos promedio y
+mostrar las estadísticas de colisiones de cada ronda.
+
+\section{Resultados}
+
+Las pruebas se realizaron en un equipo con procesador Intel
+Core i5-12450HX y 16 GB de RAM, utilizando Fedora Linux 44.
+Las estructuras se implementaron en C++ y el programa se compiló con g++ 16.2.1 mediante
+\texttt{g++ test/*.cpp -o main}.
+Los gráficos se elaboraron con Python y
+Matplotlib~\cite{matplotlib}.
+
+Se compararon dos órdenes de inserción: pseudoaleatorio y
+ascendente, con 1\,000\,000 de elementos inicialmente
+almacenados. Cada barra de los gráficos de tiempos representa
+el promedio de tres corridas del tiempo total de 100\,000
+búsquedas o intentos de eliminación, expresado en milisegundos.
+Las diferencias porcentuales toman como referencia la
+inserción pseudoaleatoria.
+
+El Cuadro~\ref{tab:tiempos_insercion} presenta los tiempos
+de inserción, el Cuadro~\ref{tab:tiempos_busqueda} muestra
+los tiempos de búsqueda y el
+Cuadro~\ref{tab:tiempos_eliminacion} contiene los tiempos
+de los intentos de eliminación. Cada cuadro incluye
+las tres mediciones y su promedio, expresados en
+milisegundos, para cada estructura y orden de inserción.
+
+\begin{table*}[t]
+\centering
+\caption{Tiempos de inserción por medición y promedio, en ms.}
+\label{tab:tiempos_insercion}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Estructura & Orden de inserción & Medición 1 & Medición 2 & Medición 3 & Promedio \\
+\midrule
+LSE & Pseudoaleatorio & 26,74 & 22,14 & 21,76 & 23,55 \\
+LSE & Ascendente & 22,77 & 21,17 & 20,58 & 21,51 \\
+LDE & Pseudoaleatorio & 14,64 & 14,28 & 14,61 & 14,51 \\
+LDE & Ascendente & 14,64 & 14,44 & 14,14 & 14,41 \\
+ABB & Pseudoaleatorio & 824,44 & 971,04 & 791,05 & 862,18 \\
+ABB & Ascendente & 1805260,00 & 1880690,00 & 1828650,00 & 1838200,00 \\
+ARN & Pseudoaleatorio & 831,09 & 957,73 & 791,97 & 860,26 \\
+ARN & Ascendente & 188,75 & 183,61 & 183,37 & 185,25 \\
+TDE & Pseudoaleatorio & 185,06 & 186,93 & 169,18 & 180,39 \\
+TDE & Ascendente & 178,21 & 166,34 & 165,63 & 170,06 \\
+TDDA & Pseudoaleatorio & 113,08 & 147,12 & 111,48 & 123,89 \\
+TDDA & Ascendente & 139,82 & 109,62 & 110,91 & 120,12 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Tiempos de búsqueda por medición y promedio, en ms.}
+\label{tab:tiempos_busqueda}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Estructura & Orden de inserción & Medición 1 & Medición 2 & Medición 3 & Promedio \\
+\midrule
+LSE & Pseudoaleatorio & 246678,00 & 275999,00 & 250082,00 & 257586,33 \\
+LSE & Ascendente & 250628,00 & 251020,00 & 262199,00 & 254615,67 \\
+LDE & Pseudoaleatorio & 257150,00 & 266147,00 & 246622,00 & 256639,67 \\
+LDE & Ascendente & 247625,00 & 252271,00 & 267036,00 & 255644,00 \\
+ABB & Pseudoaleatorio & 116,61 & 127,63 & 112,88 & 119,04 \\
+ABB & Ascendente & 178161,00 & 179676,00 & 186753,00 & 181530,00 \\
+ARN & Pseudoaleatorio & 102,11 & 107,93 & 90,42 & 100,15 \\
+ARN & Ascendente & 107,03 & 83,47 & 107,70 & 99,40 \\
+TDE & Pseudoaleatorio & 15,17 & 13,77 & 13,93 & 14,29 \\
+TDE & Ascendente & 13,57 & 13,88 & 13,81 & 13,75 \\
+TDDA & Pseudoaleatorio & 129,61 & 161,99 & 113,51 & 135,04 \\
+TDDA & Ascendente & 141,98 & 121,21 & 131,71 & 131,63 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Tiempos de intentos de eliminación por medición y promedio, en ms.}
+\label{tab:tiempos_eliminacion}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Estructura & Orden de inserción & Medición 1 & Medición 2 & Medición 3 & Promedio \\
+\midrule
+LSE & Pseudoaleatorio & 248544,00 & 275510,00 & 251514,00 & 258522,67 \\
+LSE & Ascendente & 269772,00 & 251972,00 & 267952,00 & 263232,00 \\
+LDE & Pseudoaleatorio & 247316,00 & 274245,00 & 246018,00 & 255859,67 \\
+LDE & Ascendente & 246639,00 & 246351,00 & 256365,00 & 249785,00 \\
+ABB & Pseudoaleatorio & 127,47 & 121,46 & 110,15 & 119,69 \\
+ABB & Ascendente & 178263,00 & 177665,00 & 184687,00 & 180205,00 \\
+ARN & Pseudoaleatorio & 110,75 & 100,28 & 98,20 & 103,08 \\
+ARN & Ascendente & 102,17 & 78,20 & 97,53 & 92,63 \\
+TDE & Pseudoaleatorio & 20,84 & 20,91 & 19,58 & 20,44 \\
+TDE & Ascendente & 18,87 & 19,38 & 23,70 & 20,65 \\
+TDDA & Pseudoaleatorio & 152,94 & 130,74 & 122,43 & 135,37 \\
+TDDA & Ascendente & 139,37 & 114,09 & 122,23 & 125,23 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Búsquedas}
+
+Todas las búsquedas de las corridas utilizadas resultaron
+sin coincidencias. Las etiquetas ``Aleatoria'' y ``Ordenada''
+identifican el orden de inserción de las llaves; las consultas
+fueron pseudoaleatorias en ambos escenarios.
+
+La lista simplemente enlazada presentó tiempos similares
+en ambos escenarios. El promedio se redujo un 1,15\,\% tras
+la inserción ascendente (Figura~\ref{fig:searchSLL}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_SLList_busqueda.pdf}
+    \caption{Tiempos promedio de búsqueda en la lista
+    simplemente enlazada (LSE), según el orden de inserción.}
+    \label{fig:searchSLL}
+\end{figure}
+
+En la lista doblemente enlazada, el tiempo tras la inserción
+ascendente fue un 0,39\,\% menor. Los promedios fueron muy
+cercanos (Figura~\ref{fig:searchDLL}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_DLList_busqueda.pdf}
+    \caption{Tiempos promedio de búsqueda en la lista
+    doblemente enlazada (LDE), según el orden de inserción.}
+    \label{fig:searchDLL}
+\end{figure}
+
+El árbol de búsqueda binaria registró la mayor diferencia
+entre los órdenes de inserción. El tiempo tras la inserción ascendente fue aproximadamente
+1\,525 veces el obtenido tras la inserción pseudoaleatoria
+(Figura~\ref{fig:searchBST}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_BSTree_busqueda.pdf}
+    \caption{Tiempos promedio de búsqueda en el árbol de
+    búsqueda binaria (ABB), con escala logarítmica.}
+    \label{fig:searchBST}
+\end{figure}
+
+El árbol rojinegro mantuvo promedios cercanos a 100 ms
+en ambos escenarios. La diferencia fue inferior al
+1\,\% (Figura~\ref{fig:searchRBT}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_RBTree_busqueda.pdf}
+    \caption{Tiempos promedio de búsqueda en el árbol
+    rojinegro (ARN), según el orden de inserción.}
+    \label{fig:searchRBT}
+\end{figure}
+
+La tabla con encadenamiento registró un promedio de
+14,29 ms tras la inserción pseudoaleatoria. Tras la inserción
+ascendente, el promedio fue de 13,75 ms (Figura~\ref{fig:searchCTH}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_ChainedHashTable_busqueda.pdf}
+    \caption{Tiempos promedio de búsqueda en la tabla con
+    encadenamiento (TDE), según el orden de inserción.}
+    \label{fig:searchCTH}
+\end{figure}
+
+En la tabla con direccionamiento abierto, los promedios
+fueron de 135,04 ms y 131,63 ms tras la inserción pseudoaleatoria
+y ascendente, respectivamente. El segundo fue un 2,52\,\% menor
+(Figura~\ref{fig:searchOATH}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_OpenAddressHashTable_busqueda.pdf}
+    \caption{Tiempos promedio de búsqueda en la tabla con
+    direccionamiento abierto (TDDA), según el orden
+    de inserción.}
+    \label{fig:searchOATH}
+\end{figure}
+
+
+\subsection{Intentos de eliminación}
+
+Cada intento incluyó localizar la llave y eliminarla
+si estaba presente. Por tanto, los 100\,000 intentos
+no equivalen necesariamente a 100\,000 elementos eliminados.
+
+La lista simplemente enlazada registró promedios de
+258\,522,67 ms y 263\,232,00 ms tras la inserción pseudoaleatoria
+y ascendente, respectivamente. El segundo fue un 1,82\,\% mayor (Figura~\ref{fig:deleteSLL}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_SLList_eliminacion.pdf}
+    \caption{Tiempos promedio de los intentos de eliminación
+    en la LSE, según el orden de inserción.}
+    \label{fig:deleteSLL}
+\end{figure}
+
+En la lista doblemente enlazada, el tiempo fue un
+2,37\,\% menor tras la inserción ascendente. Sus promedios
+fueron menores que los de la lista simple en ambos
+escenarios (Figura~\ref{fig:deleteDLL}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_DLList_eliminacion.pdf}
+    \caption{Tiempos promedio de los intentos de eliminación
+    en la LDE, según el orden de inserción.}
+    \label{fig:deleteDLL}
+\end{figure}
+
+En el árbol de búsqueda binaria, los promedios fueron de
+119,69 ms y 180\,205,00 ms tras la inserción pseudoaleatoria
+y ascendente, respectivamente. El segundo fue aproximadamente
+1\,506 veces el primero
+(Figura~\ref{fig:deleteBST}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_BSTree_eliminacion.pdf}
+    \caption{Tiempos promedio de los intentos de eliminación
+    en el ABB, con escala logarítmica.}
+    \label{fig:deleteBST}
+\end{figure}
+
+El árbol rojinegro registró promedios de 103,08 ms y 92,63 ms
+tras la inserción pseudoaleatoria y ascendente, respectivamente.
+El segundo fue un 10,13\,\% menor (Figura~\ref{fig:deleteRBT}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_RBTree_eliminacion.pdf}
+    \caption{Tiempos promedio de los intentos de eliminación
+    en el ARN, según el orden de inserción.}
+    \label{fig:deleteRBT}
+\end{figure}
+
+La tabla con encadenamiento presentó tiempos cercanos.
+Los promedios fueron de 20,44 ms tras la inserción pseudoaleatoria
+y 20,65 ms tras la ascendente (Figura~\ref{fig:deleteCTH}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_ChainedHashTable_eliminacion.pdf}
+    \caption{Tiempos promedio de los intentos de eliminación
+    en la TDE, según el orden de inserción.}
+    \label{fig:deleteCTH}
+\end{figure}
+
+La tabla con direccionamiento abierto registró promedios de
+135,37 ms y 125,23 ms tras la inserción pseudoaleatoria y ascendente,
+respectivamente. El segundo fue un 7,49\,\% menor
+(Figura~\ref{fig:deleteOATH}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/tiempo_OpenAddressHashTable_eliminacion.pdf}
+    \caption{Tiempos promedio de los intentos de eliminación
+    en la TDDA, según el orden de inserción.}
+    \label{fig:deleteOATH}
+\end{figure}
+
+
+\subsection{Comparación global de tiempos}
+
+Las siguientes figuras comparan todas las estructuras
+mediante una escala logarítmica en el eje del tiempo.
+En las cuatro comparaciones, la TDE registró un tiempo
+inferior a la mitad del obtenido por cualquiera de las
+demás estructuras.
+
+En las búsquedas tras inserción pseudoaleatoria,
+la TDE obtuvo el menor promedio, seguida del ARN.
+Las dos listas registraron los mayores tiempos
+(Figura~\ref{fig:globalBusquedaAleatoria}).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.70\textwidth]{figures/tiempos_globales_busqueda_aleatorio.pdf}
+    \caption{Comparación de tiempos promedio de búsqueda
+    tras inserción pseudoaleatoria, con escala logarítmica.}
+    \label{fig:globalBusquedaAleatoria}
+\end{figure*}
+
+Tras la inserción ascendente, la TDE, el ARN y la TDDA
+registraron los menores tiempos de búsqueda.
+El ABB y las listas presentaron tiempos mucho mayores
+(Figura~\ref{fig:globalBusquedaOrdenada}).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.70\textwidth]{figures/tiempos_globales_busqueda_ordenado.pdf}
+    \caption{Comparación de tiempos promedio de búsqueda
+    tras inserción ascendente, con escala logarítmica.}
+    \label{fig:globalBusquedaOrdenada}
+\end{figure*}
+
+En los intentos de eliminación tras inserción
+pseudoaleatoria, la TDE registró el menor tiempo,
+seguida del ARN, el ABB y la TDDA. Las listas
+presentaron los mayores promedios
+(Figura~\ref{fig:globalEliminacionAleatoria}).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.70\textwidth]{figures/tiempos_globales_eliminacion_aleatorio.pdf}
+    \caption{Comparación de tiempos promedio de los intentos
+    de eliminación tras inserción pseudoaleatoria,
+    con escala logarítmica.}
+    \label{fig:globalEliminacionAleatoria}
+\end{figure*}
+
+Tras la inserción ascendente, la TDE mantuvo el menor
+tiempo de los intentos de eliminación, seguida del ARN
+y la TDDA. El ABB y las listas registraron los mayores
+promedios (Figura~\ref{fig:globalEliminacionOrdenada}).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.70\textwidth]{figures/tiempos_globales_eliminacion_ordenado.pdf}
+    \caption{Comparación de tiempos promedio de los intentos
+    de eliminación tras inserción ascendente,
+    con escala logarítmica.}
+    \label{fig:globalEliminacionOrdenada}
+\end{figure*}
+
+
+\subsection{Colisiones en la tabla con encadenamiento}
+
+Las estadísticas de colisiones se presentan por ronda.
+En inserción corresponden a cada tramo de carga,
+no al acumulado. Los primeros tres tramos contienen
+262\,144 inserciones cada uno y el último, 213\,568.
+
+Las figuras~\ref{fig:colTDEInsercionAleatoria}
+y~\ref{fig:colTDEInsercionOrdenada} muestran resultados
+similares para ambos órdenes. El promedio por inserción
+aumentó de aproximadamente 0,115 colisiones en el primer
+tramo a 0,573 en el último. Se contó una colisión al
+insertar en una lista no vacía.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.70\textwidth]{figures/colisiones_insercion_ChainedHashTable_aleatorio.pdf}
+    \caption{Total y promedio de colisiones por tramo
+    de carga durante la inserción pseudoaleatoria en la TDE.}
+    \label{fig:colTDEInsercionAleatoria}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.70\textwidth]{figures/colisiones_insercion_ChainedHashTable_ordenado.pdf}
+    \caption{Total y promedio de colisiones por tramo
+    de carga durante la inserción ascendente en la TDE.}
+    \label{fig:colTDEInsercionOrdenada}
+\end{figure*}
+
+En búsqueda y eliminación se realizaron 100\,000
+operaciones por escenario y ronda, con una carga
+inicial aproximada de 0,953674. Los gráficos muestran
+el total de colisiones y las estadísticas de nodos
+revisados únicamente en operaciones con colisiones.
+
+Las búsquedas registraron entre 95\,027 y 95\,629
+colisiones. En las consultas con colisiones se revisaron
+aproximadamente 1,55 nodos en promedio, con resultados
+similares para ambos órdenes
+(Figura~\ref{fig:colTDEBusqueda}).
+
+Los intentos de eliminación registraron entre
+94\,818 y 95\,690 colisiones. El promedio de nodos
+revisados en los intentos con colisiones también
+fue cercano a 1,55 (Figura~\ref{fig:colTDEEliminacion}).
+
+\begin{figure*}[p]
+    \centering
+    \begin{minipage}{\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{figures/colisiones_ChainedHashTable_busqueda.pdf}
+        \caption{Total de colisiones y estadísticas de nodos
+        revisados en búsquedas con colisiones en la TDE.}
+        \label{fig:colTDEBusqueda}
+    \end{minipage}
+    \par\vspace{1em}
+    \begin{minipage}{\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{figures/colisiones_ChainedHashTable_eliminacion.pdf}
+        \caption{Total de colisiones y estadísticas de nodos
+        revisados en intentos de eliminación con colisiones
+        en la TDE.}
+        \label{fig:colTDEEliminacion}
+    \end{minipage}
+\end{figure*}
+
+
+\subsection{Colisiones en la tabla con direccionamiento abierto}
+
+Los gráficos de la TDDA presentan el total, mínimo,
+máximo, promedio y desviación estándar muestral de
+las colisiones por ronda. Los promedios incluyen
+las operaciones sin colisiones.
+
+En ambos órdenes de inserción, el promedio por operación
+aumentó de aproximadamente 0,15 colisiones en el primer
+tramo a valores entre 7,24 y 7,28 en el último.
+El máximo observado fue de 228 colisiones
+en una inserción
+(figuras~\ref{fig:colTDDAInsercionAleatoria}
+y~\ref{fig:colTDDAInsercionOrdenada}).
+
+\begin{figure*}[p]
+    \centering
+    \begin{minipage}{\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{figures/colisiones_insercion_OpenAddressHashTable_aleatorio.pdf}
+        \caption{Estadísticas de colisiones por tramo de carga
+        durante la inserción pseudoaleatoria en la TDDA.}
+        \label{fig:colTDDAInsercionAleatoria}
+    \end{minipage}
+    \par\vspace{1em}
+    \begin{minipage}{\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{figures/colisiones_insercion_OpenAddressHashTable_ordenado.pdf}
+        \caption{Estadísticas de colisiones por tramo de carga
+        durante la inserción ascendente en la TDDA.}
+        \label{fig:colTDDAInsercionOrdenada}
+    \end{minipage}
+\end{figure*}
+
+Las búsquedas registraron promedios entre 20,53 y
+20,68 colisiones por operación, con un máximo observado
+de 278. Los promedios fueron cercanos para ambos órdenes
+de inserción (Figura~\ref{fig:colTDDABusqueda}).
+
+Los intentos de eliminación presentaron promedios
+entre 20,60 y 20,73 colisiones por operación.
+El máximo observado fue de 313 colisiones en
+un intento (Figura~\ref{fig:colTDDAEliminacion}).
+
+\begin{figure*}[p]
+    \centering
+    \begin{minipage}{\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{figures/colisiones_OpenAddressHashTable_busqueda.pdf}
+        \caption{Estadísticas de colisiones en 100\,000
+        búsquedas en la TDDA por escenario y ronda.}
+        \label{fig:colTDDABusqueda}
+    \end{minipage}
+    \par\vspace{1em}
+    \begin{minipage}{\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{figures/colisiones_OpenAddressHashTable_eliminacion.pdf}
+        \caption{Estadísticas de colisiones en 100\,000
+        intentos de eliminación en la TDDA por escenario
+        y ronda.}
+        \label{fig:colTDDAEliminacion}
+    \end{minipage}
+\end{figure*}
+
+\clearpage
+
+\section{Discusión}
+
+Los resultados muestran que las listas
+simplemente y doblemente enlazadas tuvieron tiempos similares y
+registraron los mayores promedios. Esto es consistente con
+el recorrido completo necesario en las búsquedas sin éxito,
+cuyo costo es $\Theta(n)$ para una lista de $n$ elementos.
+En la eliminación por valor también
+se debe localizar primero el elemento. Por ello, los enlaces
+adicionales de la lista doble no evitan ese recorrido,
+aunque permiten desconectar un nodo conocido en tiempo
+constante, $\Theta(1)$~\cite{cormen2022}.
+
+El árbol de búsqueda binaria presentó la mayor diferencia
+entre los órdenes de inserción. Con las llaves insertadas
+en orden ascendente, las búsquedas tardaron aproximadamente
+1\,525 veces más y los intentos de eliminación, 1\,506 veces
+más. Esto se explica porque las inserciones ordenadas
+forman un árbol degenerado con una cadena de nodos,
+cuya altura es $\Theta(n)$. En ese árbol, buscar una llave
+tiene costo $\Theta(n)$ en el peor caso~\cite{cormen2022}.
+
+El árbol rojinegro mantuvo tiempos cercanos entre ambos
+escenarios y obtuvo el segundo menor promedio en las
+cuatro comparaciones globales. Este comportamiento es
+compatible con su balanceo, que mantiene una altura
+$\Theta(\log n)$ independientemente del orden de
+inserción~\cite{cormen2022}. Las diferencias medidas entre
+escenarios no implican un cambio en esa cota.
+
+La tabla con encadenamiento obtuvo los menores tiempos
+de búsqueda y de intentos de eliminación. En las cuatro
+comparaciones tardó menos de la mitad que cualquiera de
+las otras estructuras. La tabla con direccionamiento
+abierto fue más lenta que el árbol rojinegro en ambos
+escenarios. El costo esperado de las operaciones en las tablas
+de dispersión depende del factor de carga y del mecanismo
+de resolución de colisiones. Por ello, esa expectativa teórica
+no garantiza un menor tiempo medido que el de un árbol
+rojinegro en estas condiciones~\cite{cormen2022}.
+
+Las colisiones de inserción aumentaron conforme se llenaron
+las tablas. En encadenamiento, el promedio por tramo pasó
+de aproximadamente 0,115 a 0,573; en direccionamiento
+abierto pasó de 0,15 a valores cercanos a 7,3.
+Estos conteos deben interpretarse según su definición:
+en encadenamiento se registró una colisión al insertar
+en una lista no vacía, mientras que en direccionamiento
+abierto una inserción podía acumular varias colisiones
+antes de encontrar una posición disponible.
+
+En las búsquedas y los intentos de eliminación, la TDE
+revisó aproximadamente 1,55 nodos por operación cuando
+hubo colisiones. La TDDA registró cerca de 20,6 colisiones
+por operación, con una desviación estándar cercana a 21
+y un máximo observado de 313. Estos resultados muestran
+la variación entre operaciones y son compatibles con
+el mayor trabajo de exploración en una tabla cuyo
+factor de carga era cercano a 0,954.
+
+Los promedios de colisiones fueron similares entre
+rondas y órdenes de inserción. Además, los tiempos de
+búsqueda y eliminación cumplieron el límite de 1,5 entre
+el mayor y el menor tiempo de cada combinación.
+Sin embargo, las pequeñas diferencias observadas no
+permiten afirmar que un orden sea siempre más rápido.
+
+Finalmente, las búsquedas medidas fueron sin éxito
+y las eliminaciones correspondieron a intentos sobre
+llaves generadas independientemente. Por ello, los
+resultados no describen por completo el comportamiento
+de las consultas exitosas. También se utilizó un único
+tamaño de entrada. Esto permite comparar los tiempos para
+ese tamaño, pero no comprobar experimentalmente su crecimiento
+al aumentar la cantidad de elementos.
+
+
+\section{Conclusiones}
+
+Se logró comparar las búsquedas, los intentos de eliminación
+y las colisiones de las estructuras implementadas.
+Las mediciones permitieron relacionar las diferencias
+observadas con la organización de los datos y los
+mecanismos utilizados para resolver las operaciones.
+
+El orden de inserción afectó principalmente al árbol
+de búsqueda binaria, mientras que el árbol rojinegro
+mantuvo tiempos cercanos en ambos escenarios.
+Las listas registraron los mayores tiempos debido
+al recorrido necesario para localizar las llaves.
+
+La tabla con encadenamiento obtuvo los menores tiempos
+en las condiciones evaluadas. En direccionamiento
+abierto, el aumento de la carga estuvo acompañado
+por más colisiones y mayor variación entre operaciones.
+Por tanto, al seleccionar una estructura deben
+considerarse tanto el tipo de consulta como el orden
+de los datos y la ocupación de la tabla.
+
+La similitud entre los tiempos de las listas simple y
+doblemente enlazadas mostró la importancia de considerar
+la operación completa. Aunque la lista doble permite
+desconectar un nodo conocido en tiempo constante, eliminar
+por valor requiere localizarlo primero. Por ello, disponer
+de un enlace adicional no garantiza una reducción importante
+del tiempo de esta operación.
+
+El análisis de colisiones permitió complementar la comparación
+de tiempos y comprender el trabajo realizado por las tablas
+de dispersión. Los promedios, máximos y desviaciones mostraron
+que las operaciones pueden tener costos muy distintos,
+especialmente en direccionamiento abierto con una carga
+elevada. Además, los conteos deben interpretarse según
+la definición de colisión utilizada en cada tabla.
+
+Estas conclusiones corresponden a las implementaciones
+y condiciones de las pruebas. Para ampliar la comparación,
+sería necesario evaluar otros tamaños, factores de carga
+y proporciones de consultas exitosas.
+
+Para la elaboración del reporte en \LaTeX{}, se consultaron
+las tres partes del curso introductorio de
+Overleaf~\cite{overleaf1,overleaf2,overleaf3}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\begin{IEEEbiography}[{
+\includegraphics[width=1in, height=1in]{user.png}
+}]%% gender neutral user by Miguel Rocha from Noun Project (CC BY 3.0)
+{José Julián Rodríguez Méndez}
+Estudiante de la carrera de ciencias de la computación en la Universidad de Costa Rica. Persona responsable y trabajadora.
+
+\end{IEEEbiography}
+
+
+\end{document}
+

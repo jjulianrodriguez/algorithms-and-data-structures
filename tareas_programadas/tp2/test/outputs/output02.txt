@@ -1,0 +1,352 @@
+RONDA #1
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios sin ordenar
+Tiempo BSTree inserción: 880.766 ms
+Tiempo ChainedHashTable inserción: 187.826 ms
+Tiempo DLList inserción: 30.659 ms
+Tiempo OpenAddressHashTable inserción: 120.924 ms
+Tiempo RBTree inserción: 834.927 ms
+Tiempo SLList inserción: 25.8109 ms
+Tiempo BSTree búsqueda: 110.208 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo ChainedHashTable búsqueda: 14.1666 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo DLList búsqueda: 258569 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo OpenAddressHashTable búsqueda: 135.982 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo RBTree búsqueda: 110.122 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo SLList búsqueda: 247094 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo BSTree remover: 123.579 ms
+Tiempo ChainedHashTable remover: 24.7504 ms
+Tiempo DLList remover: 248400 ms
+Tiempo OpenAddressHashTable remover: 140.703 ms
+Tiempo RBTree remover: 106.967 ms
+Tiempo SLList remover: 248904 ms
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios ordenados
+Tiempo BSTree inserción: 1.81512e+06 ms
+Tiempo ChainedHashTable inserción: 178.296 ms
+Tiempo DLList inserción: 16.5826 ms
+Tiempo OpenAddressHashTable inserción: 138.874 ms
+Tiempo RBTree inserción: 187.51 ms
+Tiempo SLList inserción: 22.8637 ms
+Tiempo BSTree búsqueda: 178883 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo ChainedHashTable búsqueda: 14.3505 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo DLList búsqueda: 247310 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo OpenAddressHashTable búsqueda: 126.612 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo RBTree búsqueda: 83.3617 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo SLList búsqueda: 251105 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo BSTree remover: 178436 ms
+Tiempo ChainedHashTable remover: 20.0822 ms
+Tiempo DLList remover: 246585 ms
+Tiempo OpenAddressHashTable remover: 135.901 ms
+Tiempo RBTree remover: 91.2657 ms
+Tiempo SLList remover: 269044 ms
+RONDA #2
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios sin ordenar
+Tiempo BSTree inserción: 837.11 ms
+Tiempo ChainedHashTable inserción: 162.349 ms
+Tiempo DLList inserción: 14.9425 ms
+Tiempo OpenAddressHashTable inserción: 122.956 ms
+Tiempo RBTree inserción: 817.966 ms
+Tiempo SLList inserción: 21.0698 ms
+Tiempo BSTree búsqueda: 119.969 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo ChainedHashTable búsqueda: 13.507 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo DLList búsqueda: 265517 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo OpenAddressHashTable búsqueda: 126.368 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo RBTree búsqueda: 97.9764 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo SLList búsqueda: 274838 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo BSTree remover: 115.397 ms
+Tiempo ChainedHashTable remover: 19.0754 ms
+Tiempo DLList remover: 274476 ms
+Tiempo OpenAddressHashTable remover: 128.408 ms
+Tiempo RBTree remover: 99.9158 ms
+Tiempo SLList remover: 275718 ms
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios ordenados
+Tiempo BSTree inserción: 1.88606e+06 ms
+Tiempo ChainedHashTable inserción: 176.319 ms
+Tiempo DLList inserción: 16.1857 ms
+Tiempo OpenAddressHashTable inserción: 133.323 ms
+Tiempo RBTree inserción: 184.587 ms
+Tiempo SLList inserción: 21.0662 ms
+Tiempo BSTree búsqueda: 180338 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo ChainedHashTable búsqueda: 13.7815 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo DLList búsqueda: 250819 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo OpenAddressHashTable búsqueda: 295.828 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo RBTree búsqueda: 103.869 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo SLList búsqueda: 250764 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo BSTree remover: 178018 ms
+Tiempo ChainedHashTable remover: 19.2859 ms
+Tiempo DLList remover: 246697 ms
+Tiempo OpenAddressHashTable remover: 115.289 ms
+Tiempo RBTree remover: 78.8646 ms
+Tiempo SLList remover: 251725 ms
+RONDA #3
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios sin ordenar
+Tiempo BSTree inserción: 771.218 ms
+Tiempo ChainedHashTable inserción: 165.935 ms
+Tiempo DLList inserción: 15.9899 ms
+Tiempo OpenAddressHashTable inserción: 95.0116 ms
+Tiempo RBTree inserción: 774.286 ms
+Tiempo SLList inserción: 22.0451 ms
+Tiempo BSTree búsqueda: 111.714 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo ChainedHashTable búsqueda: 13.9223 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo DLList búsqueda: 246644 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo OpenAddressHashTable búsqueda: 122.92 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo RBTree búsqueda: 101.155 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo SLList búsqueda: 250564 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo BSTree remover: 100.737 ms
+Tiempo ChainedHashTable remover: 18.4968 ms
+Tiempo DLList remover: 245990 ms
+Tiempo OpenAddressHashTable remover: 123.96 ms
+Tiempo RBTree remover: 99.7593 ms
+Tiempo SLList remover: 251025 ms
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios ordenados
+Tiempo BSTree inserción: 1.83753e+06 ms
+Tiempo ChainedHashTable inserción: 189.027 ms
+Tiempo DLList inserción: 16.9716 ms
+Tiempo OpenAddressHashTable inserción: 179.824 ms
+Tiempo RBTree inserción: 203.672 ms
+Tiempo SLList inserción: 26.8168 ms
+Tiempo BSTree búsqueda: 187012 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo ChainedHashTable búsqueda: 13.8709 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo DLList búsqueda: 264987 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo OpenAddressHashTable búsqueda: 138.928 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo RBTree búsqueda: 103.92 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo SLList búsqueda: 262410 ms
+Valores encontrados: 0
+Valores NO encontrados: 100000
+Tiempo BSTree remover: 184922 ms
+Tiempo ChainedHashTable remover: 22.6059 ms
+Tiempo DLList remover: 255883 ms
+Tiempo OpenAddressHashTable remover: 123.969 ms
+Tiempo RBTree remover: 94.1323 ms
+Tiempo SLList remover: 267156 ms
+ESTADISTICAS DE COLISIONES
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=30377; promedio=0.115879
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=81595; promedio=0.31126
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=121441; promedio=0.463261
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=122327; promedio=0.572778
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=39239; minimo=0; maximo=8; promedio=0.149685; desviacion_muestral=0.436171
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=162678; minimo=0; maximo=14; promedio=0.620567; desviacion_muestral=1.03723
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=466786; minimo=0; maximo=33; promedio=1.78065; desviacion_muestral=2.36982
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=1548080; minimo=0; maximo=181; promedio=7.24865; desviacion_muestral=9.70468
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=aleatorio; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=95085
+Nodos revisados en operaciones con colisiones; operaciones=61221; minimo=1; maximo=7; promedio=1.55314; desviacion_muestral=0.79094
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=aleatorio; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2052866; minimo=0; maximo=272; promedio=20.5287; desviacion_muestral=21.0348
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=aleatorio; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=94818
+Nodos revisados en operaciones con colisiones; operaciones=61242; minimo=1; maximo=7; promedio=1.54825; desviacion_muestral=0.785662
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=aleatorio; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2061573; minimo=0; maximo=231; promedio=20.6157; desviacion_muestral=21.0196
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=30191; promedio=0.11517
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=81998; promedio=0.312798
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=121256; promedio=0.462555
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=122295; promedio=0.572628
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=39756; minimo=0; maximo=7; promedio=0.151657; desviacion_muestral=0.438175
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=162770; minimo=0; maximo=13; promedio=0.620918; desviacion_muestral=1.03929
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=465216; minimo=0; maximo=37; promedio=1.77466; desviacion_muestral=2.354
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=1550228; minimo=0; maximo=192; promedio=7.25871; desviacion_muestral=9.79664
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=ordenado; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=95588
+Nodos revisados en operaciones con colisiones; operaciones=61440; minimo=1; maximo=8; promedio=1.55579; desviacion_muestral=0.795223
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=ordenado; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2067601; minimo=0; maximo=259; promedio=20.676; desviacion_muestral=21.1664
+ESTADISTICAS; ronda=1; tabla=ChainedHashTable; orden=ordenado; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=95234
+Nodos revisados en operaciones con colisiones; operaciones=61342; minimo=1; maximo=8; promedio=1.55251; desviacion_muestral=0.7877
+ESTADISTICAS; ronda=1; tabla=OpenAddressHashTable; orden=ordenado; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2059980; minimo=0; maximo=253; promedio=20.5998; desviacion_muestral=21.0043
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=30408; promedio=0.115997
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=81627; promedio=0.311382
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=121897; promedio=0.465
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=122045; promedio=0.571457
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=39540; minimo=0; maximo=7; promedio=0.150833; desviacion_muestral=0.436095
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=163551; minimo=0; maximo=16; promedio=0.623898; desviacion_muestral=1.04129
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=462143; minimo=0; maximo=35; promedio=1.76294; desviacion_muestral=2.33689
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=1546415; minimo=0; maximo=183; promedio=7.24086; desviacion_muestral=9.69713
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=aleatorio; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=95624
+Nodos revisados en operaciones con colisiones; operaciones=61464; minimo=1; maximo=9; promedio=1.55577; desviacion_muestral=0.797112
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=aleatorio; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2060609; minimo=0; maximo=206; promedio=20.6061; desviacion_muestral=21.0828
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=aleatorio; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=95500
+Nodos revisados en operaciones con colisiones; operaciones=61429; minimo=1; maximo=7; promedio=1.55464; desviacion_muestral=0.792188
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=aleatorio; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2073062; minimo=0; maximo=252; promedio=20.7306; desviacion_muestral=21.1797
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=30439; promedio=0.116116
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=81722; promedio=0.311745
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=121451; promedio=0.463299
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=122365; promedio=0.572956
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=39409; minimo=0; maximo=8; promedio=0.150333; desviacion_muestral=0.43516
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=163012; minimo=0; maximo=15; promedio=0.621841; desviacion_muestral=1.03909
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=465284; minimo=0; maximo=41; promedio=1.77492; desviacion_muestral=2.3497
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=1555434; minimo=0; maximo=163; promedio=7.28309; desviacion_muestral=9.81128
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=ordenado; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=95629
+Nodos revisados en operaciones con colisiones; operaciones=61575; minimo=1; maximo=8; promedio=1.55305; desviacion_muestral=0.791993
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=ordenado; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2065541; minimo=0; maximo=258; promedio=20.6554; desviacion_muestral=21.1125
+ESTADISTICAS; ronda=2; tabla=ChainedHashTable; orden=ordenado; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=95244
+Nodos revisados en operaciones con colisiones; operaciones=61303; minimo=1; maximo=7; promedio=1.55366; desviacion_muestral=0.795173
+ESTADISTICAS; ronda=2; tabla=OpenAddressHashTable; orden=ordenado; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2063872; minimo=0; maximo=313; promedio=20.6387; desviacion_muestral=21.0509
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=29926; promedio=0.114159
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=81352; promedio=0.310333
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=121690; promedio=0.464211
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=aleatorio; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=122646; promedio=0.574271
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=39546; minimo=0; maximo=8; promedio=0.150856; desviacion_muestral=0.436113
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=164805; minimo=0; maximo=15; promedio=0.628681; desviacion_muestral=1.04855
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=462410; minimo=0; maximo=39; promedio=1.76395; desviacion_muestral=2.34893
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=aleatorio; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=1551324; minimo=0; maximo=228; promedio=7.26384; desviacion_muestral=9.76117
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=aleatorio; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=95027
+Nodos revisados en operaciones con colisiones; operaciones=61428; minimo=1; maximo=8; promedio=1.54697; desviacion_muestral=0.784405
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=aleatorio; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2059587; minimo=0; maximo=278; promedio=20.5959; desviacion_muestral=21.1708
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=aleatorio; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=95134
+Nodos revisados en operaciones con colisiones; operaciones=61280; minimo=1; maximo=7; promedio=1.55245; desviacion_muestral=0.791622
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=aleatorio; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2065197; minimo=0; maximo=249; promedio=20.652; desviacion_muestral=21.1954
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=30047; promedio=0.11462
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=81595; promedio=0.31126
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=121700; promedio=0.464249
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=ordenado; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=122272; promedio=0.57252
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=1; hasta=262144; alfa=0.25
+Colisiones del tramo; operaciones=262144; total=39590; minimo=0; maximo=7; promedio=0.151024; desviacion_muestral=0.438585
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=262145; hasta=524288; alfa=0.5
+Colisiones del tramo; operaciones=262144; total=163429; minimo=0; maximo=15; promedio=0.623432; desviacion_muestral=1.04035
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=524289; hasta=786432; alfa=0.75
+Colisiones del tramo; operaciones=262144; total=465314; minimo=0; maximo=36; promedio=1.77503; desviacion_muestral=2.34386
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=ordenado; operacion=insercion; desde=786433; hasta=1000000; alfa=0.953674
+Colisiones del tramo; operaciones=213568; total=1552208; minimo=0; maximo=193; promedio=7.26798; desviacion_muestral=9.82021
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=ordenado; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=95233
+Nodos revisados en operaciones con colisiones; operaciones=61456; minimo=1; maximo=8; promedio=1.54961; desviacion_muestral=0.789471
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=ordenado; operacion=busqueda; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2060580; minimo=0; maximo=247; promedio=20.6058; desviacion_muestral=21.1295
+ESTADISTICAS; ronda=3; tabla=ChainedHashTable; orden=ordenado; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=95690
+Nodos revisados en operaciones con colisiones; operaciones=61487; minimo=1; maximo=7; promedio=1.55626; desviacion_muestral=0.794226
+ESTADISTICAS; ronda=3; tabla=OpenAddressHashTable; orden=ordenado; operacion=eliminacion; alfa_inicial=0.953674
+Colisiones; operaciones=100000; total=2064290; minimo=0; maximo=232; promedio=20.6429; desviacion_muestral=21.0924

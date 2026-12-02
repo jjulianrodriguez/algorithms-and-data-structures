@@ -1,0 +1,26 @@
+ciudad,Gr
+ciclo,1
+
+estadistica,Dijkstra,A*,Floyd-Warshall
+TEV minimo (s),12.7917,12.7917,12.7917
+TTV de la ruta de TEV minimo (s),12.7917,12.7917,12.7917
+umin -> vmin,179 -> 139,179 -> 139,179 -> 139
+"DT(umin, vmin) (m)",142.13,142.13,142.13
+TEV maximo (s),160.0992,160.0992,160.0992
+TTV de la ruta de TEV maximo (s),103.8096,103.8096,103.8096
+umax -> vmax,144 -> 249,144 -> 249,144 -> 249
+"DT(umax, vmax) (m)",1153.44,1153.44,1153.44
+TEV promedio (s),76.4518,76.4518,76.4518
+TTV promedio (s),70.9188,70.9188,70.9188
+Mayor diferencia TEV - TTV (s),56.2896,56.2896,56.2896
+Menor cantidad de aristas,2,2,2
+Mayor cantidad de aristas,20,20,20
+Tiempo minimo por ruta (us),0.159,0.411,0.125
+Tiempo maximo por ruta (us),54.799,63.278,7.207
+Tiempo promedio por ruta (us),22.559,22.222,0.882
+Reutilizaciones,2,2,57
+Tiempo de precalculo (s),0.0000,0.0000,0.0103
+Tiempo prioridad 1 (s),0.0008,0.0008,0.0000
+Tiempo prioridad 2 (s),0.0004,0.0004,0.0000
+Tiempo prioridad 3 (s),0.0001,0.0000,0.0000
+Tiempo total (s),0.0013,0.0013,0.0104

@@ -1,0 +1,28 @@
+RONDA #1
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios sin ordenar
+Tiempo DLList inserción: 25.319 ms
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios ordenados
+Tiempo DLList inserción: 14.1182 ms
+RONDA #2
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios sin ordenar
+Tiempo DLList inserción: 14.6391 ms
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios ordenados
+Tiempo DLList inserción: 14.6413 ms
+RONDA #3
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios sin ordenar
+Tiempo DLList inserción: 14.2831 ms
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios ordenados
+Tiempo DLList inserción: 14.4443 ms
+RONDA #4
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios sin ordenar
+Tiempo DLList inserción: 14.611 ms
+TIEMPOS DE EJECUCIÓN
+Números pseudoaleatorios ordenados
+Tiempo DLList inserción: 14.1391 ms
